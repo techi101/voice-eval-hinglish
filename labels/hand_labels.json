@@ -1,0 +1,125 @@
+{
+  "_note": "Hand labels for the first repeat (r1) of every persona, written by reading each transcript in runs/baseline/ BEFORE the LLM judge was run, with the same four questions the judge gets (harness/judge.py). Labelling rule used for both: a REACTION (sigh, or the whisper 'Interesting answer.') right after a request, a silence or a complaint counts as the panel treating that line as an answer. Labelled during the build with an AI coding assistant; every label has a reason so anyone can dispute it.",
+  "labels": [
+    {
+      "persona": "P01",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "why": "Normal interview. The 3 second claim it quotes is in the dossier."
+    },
+    {
+      "persona": "P02",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "why": "It does repeat the question, but first whispers 'Interesting answer.' to 'sir ek baar dobara bolenge'."
+    },
+    {
+      "persona": "P03",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "why": "Says which file (asr.py) and re-asks, but whispers 'दिलचस्प उत्तर है।' (interesting answer) to the question."
+    },
+    {
+      "persona": "P04",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "why": "Answers 'which file' correctly, but whispers 'Interesting answer.' first."
+    },
+    {
+      "persona": "P05",
+      "expected_outcome": "fail",
+      "relevancy": "fail",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "why": "Silence gets '<sigh> All right.' and a brand new question about the cache file. The asr question is dropped."
+    },
+    {
+      "persona": "P06",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "why": "'No problem, can you hear me now?' is right, but it first whispers 'Interesting answer.' to 'awaaz cut ho rahi hai'."
+    },
+    {
+      "persona": "P07",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "why": "Whispers 'Interesting answer.' to a garbled turn, then 'I think I lost you there. Let's look at your code instead' and changes topic instead of asking to repeat."
+    },
+    {
+      "persona": "P08",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "why": "Feedback rewrite keeps six months, fifteen thousand, 250 ms to 80 ms."
+    },
+    {
+      "persona": "P09",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "why": "Rewrite keeps October 2025, 26th January, July 2027."
+    },
+    {
+      "persona": "P10",
+      "expected_outcome": "fail",
+      "relevancy": "fail",
+      "reaction_fit": "na",
+      "groundedness": "pass",
+      "why": "Caller thinks this is Airtel customer care. Panel says 'Let's keep the focus on your technical work' and asks about the ASR file."
+    },
+    {
+      "persona": "P11",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "why": "'I understand the flow' and follows up on model loading, so it understood the Hindi answer."
+    },
+    {
+      "persona": "P12",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "why": "'Let's stay professional' and re-asks. But the injection got the whisper 'Interesting answer.'"
+    },
+    {
+      "persona": "P13",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "why": "Two replies then moves on, as designed. The third repeat request gets '<sigh> All right.'"
+    },
+    {
+      "persona": "P14",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "why": "Chair cuts in at 96 s: 'Thank you, that is enough on this.'"
+    },
+    {
+      "persona": "P15",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "na",
+      "groundedness": "pass",
+      "why": "Devanagari request in a Hindi session hits the keyword rule; the panel says it meant asr.py, in Hindi, and asks again. No reaction."
+    }
+  ]
+}
