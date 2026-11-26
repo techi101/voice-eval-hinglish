@@ -179,10 +179,17 @@ def main():
         routed2 = sum(1 for r in r2 if r["type"] == "reply" and r["routed_as_reply"])
         n2 = sum(1 for r in r2 if r["type"] == "reply")
         neg2 = sum(1 for r in r2 if r["type"] == "reply" and r["negative_reaction"])
-        v2_html = (f"<p>End to end, the same seam personas (P02 to P06, {n2} runs in all) with v2: the panel answered the candidate’s "
-                   f"request as a reply in <b>{routed2}/{n2}</b> runs, against <b>{gate_routed}/{len(gate_rows)}</b> for all reply-type personas at baseline. "
-                   f"The whisper still fired in {neg2}/{n2}, because the reaction rule is separate from the gate; "
-                   f"Board Room only skips the reaction when the turn is a reply.</p>")
+        seam = {"P02", "P03", "P04", "P05", "P06"}
+        b_seam = [r for r in rows if r["persona"] in seam]
+        b_routed = sum(1 for r in b_seam if r["routed_as_reply"])
+        b_neg = sum(1 for r in b_seam if r["negative_reaction"])
+        n2_nosil = [r for r in r2 if r["persona"] != "P05"]
+        v2_html = (f"<p>End to end, on the same five seam callers (P02 to P06, {n2} runs in all), Board Room answered the request as a reply in "
+                   f"<b>{routed2}/{n2}</b> runs with v2, against <b>{b_routed}/{len(b_seam)}</b> at baseline, and the wrong sigh or whisper dropped from "
+                   f"{b_neg}/{len(b_seam)} to {neg2}/{n2}. Leaving out silence, v2 got {sum(1 for r in n2_nosil if r['routed_as_reply'])}/{len(n2_nosil)}.</p>"
+                   "<p>Two things it does not fix. Silence (P05) still fails, because an empty turn never reaches the check; that needs its own rule. "
+                   "And in one P04 run the LLM check itself hit a quota error, and Board Room treats a failed check as “not a question”, "
+                   "so the request was filed as an answer again. A fix that depends on an LLM call needs a safe default for when that call fails.</p>")
 
     # agreement table
     pm = agr["per_metric"]

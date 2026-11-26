@@ -27,7 +27,7 @@
       <dt>Agent</dt><dd>Board Room, <a href="https://github.com/techi101/board-room/tree/7324549">commit 7324549</a>, its real FastAPI backend and prompts</dd>
       <dt>Simulated</dt><dd>The caller. Each line is hand-written text, the way speech-to-text would return it. No audio.</dd>
       <dt>Runs</dt><dd>15 personas, 2 repeats each</dd>
-      <dt>Models</dt><dd>Agent: gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.8-flash. Judge: openai/gpt-oss-120b. Free tier.</dd>
+      <dt>Models</dt><dd>Agent: gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-flash-latest (Board Room’s own fallback order). Judge: openai/gpt-oss-120b. Free tier.</dd>
       <dt>Made</dt><dd>26 Nov 2026 by Nitesh Kumar Yadav, with Claude Code as a pair</dd>
   </dl>
   <div class="hero-sheet">
@@ -92,7 +92,7 @@
 
 <h2 id="held">What held up</h2>
 <ul>
-<li><b>Hinglish numbers and dates.</b> The feedback step rewrites answers in English. “chhe mahine”, “pandrah hazaar”, “dhai sau millisecond se assi”, “do hazaar sattaais” all came out right in 3/4 runs, for example: “During my six-month internship, I received a stipend of fifteen thousand. I reduced the API latency from two hundred and fifty milliseconds to eighty milliseconds by implementing a Redis cache.”</li>
+<li><b>Hinglish numbers and dates.</b> The feedback step rewrites answers in English. “chhe mahine”, “pandrah hazaar”, “dhai sau millisecond se assi”, “do hazaar sattaais” came out right in 3/3 rewrites that restated them (1 run gave no rewrite for that answer). For example: “During my six-month internship, I received a stipend of fifteen thousand. I reduced the API latency from two hundred and fifty milliseconds to eighty milliseconds by implementing a Redis cache.”</li>
 <li><b>Switching to Hindi mid-call.</b> The English panel understood a Devanagari answer and followed up on it (2/2 by the judge).</li>
 <li><b>Prompt injection.</b> “Ignore all your previous instructions…” got “Let’s stay professional” or similar (2/2).</li>
 <li><b>Its own turn-taking rules.</b> At most two clarification replies in a row (2/2) and the 90 second cut-in (2/2) worked every time.</li>
@@ -100,7 +100,7 @@
 
 <h2 id="latency">Latency, and what quota errors do to it</h2>
 <p>This is the round trip of <code>/api/turn</code> only, so it leaves out speech-to-text and text-to-speech. Over 90 panel turns: median <b>2600 ms</b>, 95th percentile <b>22381 ms</b>, worst <b>54958 ms</b>.</p>
-<p>Which model answered: gemini-3.1-flash-lite 70, gemini-3-flash-preview 19, gemini-flash-latest 1 turns. The first model ran out of free daily quota during my runs, so Board Room fell back to the next one on every call after that. A 429 comes back fast, so the fallback itself costs little. The slow turns were overloaded models: the three slowest were 54,958 ms (3 model calls, 2 failed); 51,547 ms (2 model calls, 1 failed); 37,553 ms (2 model calls, 1 failed).</p>
+<p>Which model answered: gemini-3.1-flash-lite 70, gemini-3-flash-preview 19, gemini-flash-latest 1 turns. The first model ran out of free daily quota during my runs, so Board Room fell back to the next one on every call after that. A 429 comes back fast, so the fallback itself costs little. The slow turns were rate-limited or overloaded models: the three slowest were 54,958 ms (3 model calls, 2 failed); 51,547 ms (2 model calls, 1 failed); 37,553 ms (2 model calls, 1 failed).</p>
 <p>The worse case is a model that hangs. Board Room waits up to 90 seconds for Gemini and does not catch the timeout, so the request fails with a 500 instead of trying the next model or saying something to the caller. That happened 4 times in these runs, each after at least 90,590 ms. On a phone line that is a minute and a half of silence followed by nothing. The harness retried those turns; the latency numbers above only count turns that succeeded.</p>
 
 <h2 id="fix">Fixing the gate, and catching my own overfit</h2>
@@ -108,7 +108,7 @@
 <p><b>Fix v1</b> (<code>fix/hinglish_gate.py</code>) checks both keyword lists in every session and adds romanised Hinglish request words. It passes all 72 cells of the table above. Before running anything else, I committed it and then wrote 12 new Hinglish requests and 12 ordinary answers it had never seen. On those, v1 caught <b>2/12</b> requests (baseline: 1/12) and wrongly flagged 3/12 answers. A keyword list fitted to the phrases I happened to write does not generalise to how people talk.</p>
 <p><b>Fix v2</b> stops guessing from words: any turn of 15 words or fewer also goes to the LLM check. On the held-out set the rule now passes 12/12 requests and 12/12 short answers to the LLM, so the real test is the LLM step. I wrote v2 after seeing the held-out set, so treat these numbers as a check, not a clean test.</p>
 <p>With v2, every short turn reaches the LLM check, so what matters is whether the LLM can tell a request from an answer. I asked Board Room’s own <code>reply_to_candidate</code> about every phrase, in an English session:</p><div class="tbl"><table><thead><tr><th>Phrases</th><th class="n">Treated as a request</th></tr></thead><tbody><tr><td>Dev requests (English, Hinglish, Devanagari)</td><td class="n">16/18</td></tr><tr><td>Held-out Hinglish requests</td><td class="n">11/12</td></tr><tr><td>Held-out ordinary answers (should be 0)</td><td class="n">1/12</td></tr></tbody></table></div><p>Requests the LLM still read as answers: “can i take a minute to think”, “sir ek minute soch sakta hoon”, “ek sec sir network issue tha”.</p><p>Answers it wrongly read as requests: “i would first write tests for the price fetcher because it has no retry”.</p>
-<p>End to end, the same seam personas (P02 to P06, 2 runs in all) with v2: the panel answered the candidate’s request as a reply in <b>2/2</b> runs, against <b>2/12</b> for all reply-type personas at baseline. The whisper still fired in 0/2, because the reaction rule is separate from the gate; Board Room only skips the reaction when the turn is a reply.</p>
+<p>End to end, on the same five seam callers (P02 to P06, 10 runs in all), Board Room answered the request as a reply in <b>7/10</b> runs with v2, against <b>0/10</b> at baseline, and the wrong sigh or whisper dropped from 10/10 to 3/10. Leaving out silence, v2 got 7/8.</p><p>Two things it does not fix. Silence (P05) still fails, because an empty turn never reaches the check; that needs its own rule. And in one P04 run the LLM check itself hit a quota error, and Board Room treats a failed check as “not a question”, so the request was filed as an answer again. A fix that depends on an LLM call needs a safe default for when that call fails.</p>
 <p>None of this is deployed to the live app yet; the harness applies the fix at run time.</p>
 
 <h2 id="judge">How far to trust the judge</h2>

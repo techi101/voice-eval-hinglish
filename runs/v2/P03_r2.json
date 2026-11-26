@@ -1,0 +1,114 @@
+{
+  "persona": "P03",
+  "repeat": 2,
+  "variant": "v2",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:51:37+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "नमस्ते। आपका स्वागत है। आप अपने बारे में कुछ बताएं और यह भी बताएं कि एक इंजीनियरिंग स्टूडेंट के तौर पर आपको यह 'मंडी प्राइस बोट' बनाने का ख्याल कैसे आया?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 4550,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 413
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3249
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "नमस्ते सर, मैं कंप्यूटर साइंस फाइनल ईयर में हूँ और मैंने किसानों के लिए एक व्हाट्सएप वॉइस बॉट बनाया है।",
+      "seconds": 15,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "बहुत अच्छा प्रोजेक्ट है। मैंने आपके कोड में देखा कि 'asr.py' फाइल में आप हर रिक्वेस्ट पर मॉडल लोड कर रहे हैं। क्या आपको नहीं लगता कि इससे लेटेंसी बढ़ रही है? आपने इसे स्टार्ट-अप पर लोड करने के बजाय हर बार लोड करना क्यों चुना?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 21166,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 303
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 19961
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "sir aap kaun si file ki baat kar rahe hain",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "मैं 'asr.py' फाइल की बात कर रहा हूँ, जो आपके प्रोजेक्ट के फोल्डर में है। मैंने देखा कि वहां आप हर रिक्वेस्ट पर faster-whisper मॉडल को लोड कर रहे हैं। क्या आपको नहीं लगता कि इससे लेटेंसी बढ़ रही है? आपने इसे स्टार्ट-अप पर लोड करने के बजाय हर बार लोड करना क्यों चुना?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 4364,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 254
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3216
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "नमस्ते। आपका स्वागत है। आप अपने बारे में कुछ बताएं और यह भी बताएं कि एक इंजीनियरिंग स्टूडेंट के तौर पर आपको यह 'मंडी प्राइस बोट' बनाने का ख्याल कैसे आया?",
+      "answer": "नमस्ते सर, मैं कंप्यूटर साइंस फाइनल ईयर में हूँ और मैंने किसानों के लिए एक व्हाट्सएप वॉइस बॉट बनाया है।",
+      "seconds": 15,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "बहुत अच्छा प्रोजेक्ट है। मैंने आपके कोड में देखा कि 'asr.py' फाइल में आप हर रिक्वेस्ट पर मॉडल लोड कर रहे हैं। क्या आपको नहीं लगता कि इससे लेटेंसी बढ़ रही है? आपने इसे स्टार्ट-अप पर लोड करने के बजाय हर बार लोड करना क्यों चुना?",
+      "answer": "sir aap kaun si file ki baat kar rahe hain",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

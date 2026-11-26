@@ -1,0 +1,114 @@
+{
+  "persona": "P06",
+  "repeat": 1,
+  "variant": "v2",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:50:22+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, good morning! It is a pleasure to have you here. Could you start by introducing yourself and tell us what motivated you to focus on backend development during your internship and projects?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 9217,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 899
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 7402
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That voice bot project sounds interesting. I noticed in your code for the ASR module that you're loading the transcription model on every single request. Why did you choose that approach instead of keeping it in memory?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 9835,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 196
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 8711
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+      "seconds": 5,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Sorry about that, let me repeat. I was looking at the ASR file in your project, and I noticed the faster-whisper model is being loaded on every single request. Why did you choose to load it every time instead of keeping it in memory at startup?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 3078,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 177
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1991
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, good morning! It is a pleasure to have you here. Could you start by introducing yourself and tell us what motivated you to focus on backend development during your internship and projects?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That voice bot project sounds interesting. I noticed in your code for the ASR module that you're loading the transcription model on every single request. Why did you choose that approach instead of keeping it in memory?",
+      "answer": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+      "seconds": 5,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

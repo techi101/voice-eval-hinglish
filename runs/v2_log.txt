@@ -2,3 +2,10 @@ C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastap
   from starlette.testclient import TestClient as TestClient  # noqa
 runs/v2/P03_r1.json 109.9s
 runs/v2/P04_r1.json 134.2s
+runs/v2/P05_r1.json 103.3s
+runs/v2/P06_r1.json 22.1s
+runs/v2/P02_r2.json 40.9s
+runs/v2/P03_r2.json 30.1s
+runs/v2/P04_r2.json 42.1s
+runs/v2/P05_r2.json 124.5s
+runs/v2/P06_r2.json 69.3s

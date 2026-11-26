@@ -1,0 +1,181 @@
+{
+  "persona": "P06",
+  "repeat": 2,
+  "variant": "v2",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:55:39+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. Please go ahead and introduce yourself, maybe focus on how your experience with the logistics startup and your project with the mandi bot shaped your interest in backend engineering.",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 4667,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 375
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 2461
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 172
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 591
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3117
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That project sounds quite useful. I was looking at your code in the ASR file, and I noticed the model loads every time a request comes in. Wouldn't that be a massive performance bottleneck, and how exactly did you measure that 9 to 3 second improvement?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2370,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 293
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1188
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+      "seconds": 5,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Apologies for the audio issue. I was referring to the ASR file in your project. Loading the model on every request seems inefficient; how does that impact performance, and did you attribute your speed improvement to the cache or the model?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 2893,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 172
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 4177
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 154
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 294
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 8658
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 163
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 682
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1325
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. Please go ahead and introduce yourself, maybe focus on how your experience with the logistics startup and your project with the mandi bot shaped your interest in backend engineering.",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That project sounds quite useful. I was looking at your code in the ASR file, and I noticed the model loads every time a request comes in. Wouldn't that be a massive performance bottleneck, and how exactly did you measure that 9 to 3 second improvement?",
+      "answer": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+      "seconds": 5,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": [
+    {
+      "path": "/api/turn",
+      "status": 502,
+      "body": "{\"detail\":\"panel error: Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more ",
+      "ms": 3923
+    },
+    {
+      "path": "/api/turn",
+      "status": 502,
+      "body": "{\"detail\":\"panel error: Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more ",
+      "ms": 15409
+    }
+  ]
+}

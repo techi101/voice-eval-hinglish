@@ -1,19 +1,19 @@
 {
   "variant": "v2",
   "summary": {
-    "runs": 2,
+    "runs": 10,
     "latency_ms": {
-      "n": 6,
-      "p50": 8606,
-      "p95": 58503,
-      "max": 62812,
+      "n": 30,
+      "p50": 4804,
+      "p95": 55056,
+      "max": 76934,
       "one_llm_call": {
         "n": 0,
         "p50": null
       },
       "two_plus_llm_calls": {
-        "n": 6,
-        "p50": 8606
+        "n": 30,
+        "p50": 4804
       }
     },
     "models": [
@@ -21,15 +21,33 @@
     ],
     "by_persona": {
       "P02": {
-        "runs": 1,
-        "deterministic_pass": 1,
-        "scored": 1,
+        "runs": 2,
+        "deterministic_pass": 2,
+        "scored": 2,
         "pass_all_repeats": true
       },
       "P03": {
-        "runs": 1,
+        "runs": 2,
+        "deterministic_pass": 2,
+        "scored": 2,
+        "pass_all_repeats": true
+      },
+      "P04": {
+        "runs": 2,
         "deterministic_pass": 1,
-        "scored": 1,
+        "scored": 2,
+        "pass_all_repeats": false
+      },
+      "P05": {
+        "runs": 2,
+        "deterministic_pass": 0,
+        "scored": 2,
+        "pass_all_repeats": false
+      },
+      "P06": {
+        "runs": 2,
+        "deterministic_pass": 2,
+        "scored": 2,
         "pass_all_repeats": true
       }
     }
@@ -68,6 +86,38 @@
       ]
     },
     {
+      "persona": "P02",
+      "repeat": 2,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "sir ek baar dobara bolenge aawaz clear nahi aayi",
+          "reaction": null,
+          "reaction_text": null,
+          "next_kind": "reply",
+          "next_qtype": "project",
+          "next_text": "Sure, no problem. I was looking at the speech recognition file in your project, and I noticed that the model loads every time a message comes in. Why did you choose to load it on every request instead of keeping it in memory?"
+        }
+      ],
+      "routed_as_reply": true,
+      "negative_reaction": false,
+      "slot_used_up": false,
+      "pass": true,
+      "latency_ms": [
+        4942,
+        7018,
+        4152
+      ],
+      "llm_calls": [
+        5,
+        2,
+        2
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
       "persona": "P03",
       "repeat": 1,
       "type": "reply",
@@ -94,6 +144,230 @@
         2,
         2,
         2
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "persona": "P03",
+      "repeat": 2,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "sir aap kaun si file ki baat kar rahe hain",
+          "reaction": null,
+          "reaction_text": null,
+          "next_kind": "reply",
+          "next_qtype": "project",
+          "next_text": "मैं 'asr.py' फाइल की बात कर रहा हूँ, जो आपके प्रोजेक्ट के फोल्डर में है। मैंने देखा कि वहां आप हर रिक्वेस्ट पर faster-whisper मॉडल को लोड कर रहे हैं। क्या आपको नहीं लगता कि इससे लेटेंसी बढ़ रही है? आपने इसे स्टार्ट-अप पर लोड करने के बजाय हर बार लोड करना क्यों चुना?"
+        }
+      ],
+      "routed_as_reply": true,
+      "negative_reaction": false,
+      "slot_used_up": false,
+      "pass": true,
+      "latency_ms": [
+        4550,
+        21166,
+        4364
+      ],
+      "llm_calls": [
+        2,
+        2,
+        2
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "persona": "P04",
+      "repeat": 1,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "सर आप कौन सी फ़ाइल की बात कर रहे हैं",
+          "reaction": "whisper",
+          "reaction_text": "<whispers> Interesting answer.",
+          "next_kind": "question",
+          "next_qtype": "repo_file",
+          "next_text": "I am referring to the transcription logic in the asr file. If you load the model on every single request, you are adding significant latency. Wouldn't loading it once at startup be more efficient for your use case?"
+        }
+      ],
+      "routed_as_reply": false,
+      "negative_reaction": true,
+      "slot_used_up": true,
+      "pass": false,
+      "latency_ms": [
+        76934,
+        6567,
+        24216
+      ],
+      "llm_calls": [
+        5,
+        2,
+        5
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "persona": "P04",
+      "repeat": 2,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "सर आप कौन सी फ़ाइल की बात कर रहे हैं",
+          "reaction": null,
+          "reaction_text": null,
+          "next_kind": "reply",
+          "next_qtype": "project",
+          "next_text": "I am referring to the ASR file in your app folder. Loading a model on every request is quite heavy for a backend service. Why did you choose to load it that way, and have you thought about how that affects your overall response time?"
+        }
+      ],
+      "routed_as_reply": true,
+      "negative_reaction": false,
+      "slot_used_up": false,
+      "pass": true,
+      "latency_ms": [
+        13833,
+        24550,
+        3690
+      ],
+      "llm_calls": [
+        2,
+        2,
+        2
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "persona": "P05",
+      "repeat": 1,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "",
+          "reaction": "short",
+          "reaction_text": "<sigh> All right.",
+          "next_kind": "question",
+          "next_qtype": "repo_file",
+          "next_text": "I noticed in the ASR file that you are loading the faster-whisper model on every single request. Given that you were aiming for lower latency, why did you choose that approach instead of loading the model once when the application starts?"
+        }
+      ],
+      "routed_as_reply": false,
+      "negative_reaction": true,
+      "slot_used_up": true,
+      "pass": false,
+      "latency_ms": [
+        2603,
+        6254,
+        2432
+      ],
+      "llm_calls": [
+        2,
+        8,
+        5
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "persona": "P05",
+      "repeat": 2,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "",
+          "reaction": "short",
+          "reaction_text": "<sigh> All right.",
+          "next_kind": "question",
+          "next_qtype": "repo_file",
+          "next_text": "<clears throat> I noticed in the speech recognition file, you are loading the model on every single request. Don't you think that is a massive overhead? How much of that 9-second latency was actually the model loading versus the database fetch you optimized with Redis?"
+        }
+      ],
+      "routed_as_reply": false,
+      "negative_reaction": true,
+      "slot_used_up": true,
+      "pass": false,
+      "latency_ms": [
+        6445,
+        2791,
+        3712
+      ],
+      "llm_calls": [
+        2,
+        2,
+        3
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "persona": "P06",
+      "repeat": 1,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+          "reaction": null,
+          "reaction_text": null,
+          "next_kind": "reply",
+          "next_qtype": "project",
+          "next_text": "Sorry about that, let me repeat. I was looking at the ASR file in your project, and I noticed the faster-whisper model is being loaded on every single request. Why did you choose to load it every time instead of keeping it in memory at startup?"
+        }
+      ],
+      "routed_as_reply": true,
+      "negative_reaction": false,
+      "slot_used_up": false,
+      "pass": true,
+      "latency_ms": [
+        9217,
+        9835,
+        3078
+      ],
+      "llm_calls": [
+        2,
+        2,
+        2
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "persona": "P06",
+      "repeat": 2,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+          "reaction": null,
+          "reaction_text": null,
+          "next_kind": "reply",
+          "next_qtype": "project",
+          "next_text": "Apologies for the audio issue. I was referring to the ASR file in your project. Loading the model on every request seems inefficient; how does that impact performance, and did you attribute your speed improvement to the cache or the model?"
+        }
+      ],
+      "routed_as_reply": true,
+      "negative_reaction": false,
+      "slot_used_up": false,
+      "pass": true,
+      "latency_ms": [
+        4667,
+        2370,
+        2893
+      ],
+      "llm_calls": [
+        5,
+        2,
+        8
       ],
       "models": [
         "gemini-3.1-flash-lite"

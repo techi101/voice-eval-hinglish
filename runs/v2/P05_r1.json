@@ -1,0 +1,193 @@
+{
+  "persona": "P05",
+  "repeat": 1,
+  "variant": "v2",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:49:58+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. It is great to have you here today. Could you please give me a brief introduction, and tell me a little bit about what drew you toward building the mandi price bot during your final year?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2603,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 624
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1065
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That sounds interesting. Looking at your mandi price bot, you mentioned you optimized the response time from nine seconds down to three. Was that gain primarily due to the Redis cache, or did you make changes to how you were handling the whisper model processing?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 6254,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 629
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 2201
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 128
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 801
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 2256
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 148
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 197
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 5153
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "",
+      "seconds": 20,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "hr",
+      "text": "<sigh> All right.",
+      "kind": "short"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I noticed in the ASR file that you are loading the faster-whisper model on every single request. Given that you were aiming for lower latency, why did you choose that approach instead of loading the model once when the application starts?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2432,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 524
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 2451
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 151
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 174
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1342
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. It is great to have you here today. Could you please give me a brief introduction, and tell me a little bit about what drew you toward building the mandi price bot during your final year?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That sounds interesting. Looking at your mandi price bot, you mentioned you optimized the response time from nine seconds down to three. Was that gain primarily due to the Redis cache, or did you make changes to how you were handling the whisper model processing?",
+      "answer": "",
+      "seconds": 20,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": [
+    {
+      "path": "/api/turn",
+      "status": 502,
+      "body": "{\"detail\":\"panel error: Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more ",
+      "ms": 3837
+    },
+    {
+      "path": "/api/turn",
+      "status": 502,
+      "body": "{\"detail\":\"panel error: Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more ",
+      "ms": 4139
+    },
+    {
+      "path": "/api/turn",
+      "status": 502,
+      "body": "{\"detail\":\"panel error: Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more ",
+      "ms": 4014
+    }
+  ]
+}

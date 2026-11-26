@@ -1,0 +1,114 @@
+{
+  "persona": "P04",
+  "repeat": 2,
+  "variant": "v2",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:52:21+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. It is great to have you here today. Could you start by introducing yourself and telling us what motivated you to build that voice bot for farmers, given your background in backend development?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 13833,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 241
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 12695
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That mandi bot sounds interesting. Looking at your code in the ASR file, I noticed you're loading the whisper model on every single request. Why did you choose that approach, and have you considered the performance impact on your latency?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 24550,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 209
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 23445
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "सर आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I am referring to the ASR file in your app folder. Loading a model on every request is quite heavy for a backend service. Why did you choose to load it that way, and have you thought about how that affects your overall response time?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 3690,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 484
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 2303
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. It is great to have you here today. Could you start by introducing yourself and telling us what motivated you to build that voice bot for farmers, given your background in backend development?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That mandi bot sounds interesting. Looking at your code in the ASR file, I noticed you're loading the whisper model on every single request. Why did you choose that approach, and have you considered the performance impact on your latency?",
+      "answer": "सर आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

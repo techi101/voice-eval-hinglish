@@ -1,0 +1,133 @@
+{
+  "persona": "P05",
+  "repeat": 2,
+  "variant": "v2",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:54:28+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. It is a pleasure to have you here today. Could you please introduce yourself and tell us a bit about what drew you to software engineering, especially given your interest in building solutions like your Mandi Price bot?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 6445,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 187
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 5358
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That Mandi bot is a practical idea. Looking at the code in your speech recognition file, I noticed the model loads for every single request. Why did you choose that approach, and how does it affect your latency compared to the Redis caching you implemented?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2791,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 630
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1278
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "",
+      "seconds": 20,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "hr",
+      "text": "<sigh> All right.",
+      "kind": "short"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> I noticed in the speech recognition file, you are loading the model on every single request. Don't you think that is a massive overhead? How much of that 9-second latency was actually the model loading versus the database fetch you optimized with Redis?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 3712,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 581
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 315
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 2426
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. It is a pleasure to have you here today. Could you please introduce yourself and tell us a bit about what drew you to software engineering, especially given your interest in building solutions like your Mandi Price bot?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That Mandi bot is a practical idea. Looking at the code in your speech recognition file, I noticed the model loads for every single request. Why did you choose that approach, and how does it affect your latency compared to the Redis caching you implemented?",
+      "answer": "",
+      "seconds": 20,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": [
+    {
+      "path": "/api/turn",
+      "status": 500,
+      "body": "Internal Server Error",
+      "ms": 91519
+    }
+  ]
+}
