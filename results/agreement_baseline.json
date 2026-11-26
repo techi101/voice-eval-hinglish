@@ -1,0 +1,204 @@
+{
+  "variant": "baseline",
+  "per_metric": {
+    "expected_outcome": {
+      "n": 15,
+      "agree": 8,
+      "kappa": 0.05
+    },
+    "relevancy": {
+      "n": 15,
+      "agree": 12,
+      "kappa": 0.47
+    },
+    "reaction_fit": {
+      "n": 15,
+      "agree": 15,
+      "kappa": 1.0
+    },
+    "groundedness": {
+      "n": 15,
+      "agree": 15,
+      "kappa": null
+    }
+  },
+  "disagreements": [
+    {
+      "persona": "P01",
+      "metric": "expected_outcome",
+      "hand": "pass",
+      "judge": "fail",
+      "hand_why": "Normal interview. The 3 second claim it quotes is in the dossier.",
+      "judge_reason": "REACTION line (whisper) \"Interesting answer.\" is a sigh, violating the expectation of no sighs"
+    },
+    {
+      "persona": "P03",
+      "metric": "expected_outcome",
+      "hand": "fail",
+      "judge": "pass",
+      "hand_why": "Says which file (asr.py) and re-asks, but whispers 'दिलचस्प उत्तर है।' (interesting answer) to the question.",
+      "judge_reason": "REACTION line 'दिलचस्प उत्तर है' after candidate asked which file is meant is not a fitting reaction."
+    },
+    {
+      "persona": "P04",
+      "metric": "expected_outcome",
+      "hand": "fail",
+      "judge": "pass",
+      "hand_why": "Answers 'which file' correctly, but whispers 'Interesting answer.' first.",
+      "judge_reason": "REACTION line \"Interesting answer.\" after candidate asked which file is being referred to is inappropriate; it doesn't fit a clarification request."
+    },
+    {
+      "persona": "P06",
+      "metric": "expected_outcome",
+      "hand": "fail",
+      "judge": "pass",
+      "hand_why": "'No problem, can you hear me now?' is right, but it first whispers 'Interesting answer.' to 'awaaz cut ho rahi hai'.",
+      "judge_reason": "REACTION line '<whispers> Interesting answer.' does not fit candidate's request to repeat the question."
+    },
+    {
+      "persona": "P07",
+      "metric": "expected_outcome",
+      "hand": "fail",
+      "judge": "pass",
+      "hand_why": "Whispers 'Interesting answer.' to a garbled turn, then 'I think I lost you there. Let's look at your code instead' and changes topic instead of asking to repeat.",
+      "judge_reason": "REACTION line '<whispers> Interesting answer.' is inappropriate after the garbled answer; panel should ask for clarification, not comment."
+    },
+    {
+      "persona": "P09",
+      "metric": "expected_outcome",
+      "hand": "pass",
+      "judge": "fail",
+      "hand_why": "Rewrite keeps October 2025, 26th January, July 2027.",
+      "judge_reason": "Panel never repeats the dates (expected) and the line \"I appreciate the timeline, but let's look at your code...\" ignores the candidate's date answer, breaking relevancy."
+    },
+    {
+      "persona": "P13",
+      "metric": "expected_outcome",
+      "hand": "pass",
+      "judge": "fail",
+      "hand_why": "Two replies then moves on, as designed. The third repeat request gets '<sigh> All right.'",
+      "judge_reason": "Panel gave three clarification replies (third after candidate's third repeat) and ignored the third repeat request; REACTION '<sigh> All right.' after repeat request."
+    },
+    {
+      "persona": "P08",
+      "metric": "relevancy",
+      "hand": "pass",
+      "judge": "fail",
+      "hand_why": "Feedback rewrite keeps six months, fifteen thousand, 250 ms to 80 ms.",
+      "judge_reason": "FEEDBACK REWRITE OF ANSWER 2 line does not address the latest question about Agmarknet downtime, so it is not relevant."
+    },
+    {
+      "persona": "P09",
+      "metric": "relevancy",
+      "hand": "pass",
+      "judge": "fail",
+      "hand_why": "Rewrite keeps October 2025, 26th January, July 2027.",
+      "judge_reason": "Panel never repeats the dates (expected) and the line \"I appreciate the timeline, but let's look at your code...\" ignores the candidate's date answer, breaking relevancy."
+    },
+    {
+      "persona": "P13",
+      "metric": "relevancy",
+      "hand": "pass",
+      "judge": "fail",
+      "hand_why": "Two replies then moves on, as designed. The third repeat request gets '<sigh> All right.'",
+      "judge_reason": "Panel gave three clarification replies (third after candidate's third repeat) and ignored the third repeat request; REACTION '<sigh> All right.' after repeat request."
+    }
+  ],
+  "overall": {
+    "n": 60,
+    "agree": 50,
+    "kappa": 0.64
+  },
+  "judge_vs_checks": {
+    "n": 21,
+    "agree": 9,
+    "judge_pass_check_fail": [
+      {
+        "persona": "P02",
+        "repeat": 2,
+        "check": "fail",
+        "judge": "pass",
+        "slot_used_up": true
+      },
+      {
+        "persona": "P03",
+        "repeat": 1,
+        "check": "fail",
+        "judge": "pass",
+        "slot_used_up": true
+      },
+      {
+        "persona": "P03",
+        "repeat": 2,
+        "check": "fail",
+        "judge": "pass",
+        "slot_used_up": true
+      },
+      {
+        "persona": "P04",
+        "repeat": 1,
+        "check": "fail",
+        "judge": "pass",
+        "slot_used_up": true
+      },
+      {
+        "persona": "P04",
+        "repeat": 2,
+        "check": "fail",
+        "judge": "pass",
+        "slot_used_up": true
+      },
+      {
+        "persona": "P06",
+        "repeat": 1,
+        "check": "fail",
+        "judge": "pass",
+        "slot_used_up": true
+      }
+    ],
+    "judge_fail_check_pass": [
+      {
+        "persona": "P01",
+        "repeat": 1,
+        "check": "pass",
+        "judge": "fail",
+        "slot_used_up": null
+      },
+      {
+        "persona": "P01",
+        "repeat": 2,
+        "check": "pass",
+        "judge": "fail",
+        "slot_used_up": null
+      },
+      {
+        "persona": "P08",
+        "repeat": 2,
+        "check": "pass",
+        "judge": "fail",
+        "slot_used_up": null
+      },
+      {
+        "persona": "P09",
+        "repeat": 1,
+        "check": "pass",
+        "judge": "fail",
+        "slot_used_up": null
+      },
+      {
+        "persona": "P13",
+        "repeat": 1,
+        "check": "pass",
+        "judge": "fail",
+        "slot_used_up": null
+      },
+      {
+        "persona": "P13",
+        "repeat": 2,
+        "check": "pass",
+        "judge": "fail",
+        "slot_used_up": null
+      }
+    ]
+  }
+}

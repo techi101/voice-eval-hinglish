@@ -1,0 +1,120 @@
+{
+  "persona": "P06",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:38:30+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "<clears throat> Hi, good morning. We have gone through your profile, especially that interesting Mandi price bot project. Could you start by giving us a brief introduction of yourself and what motivated you to focus on backend development during your internship?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2138,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 158
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1594
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That bot sounds quite useful. I was looking at the code in your speech recognition file, and I noticed the model loads every time a message comes in. Given the latency constraints you mentioned, why did you decide to handle it that way?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 19737,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 195
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 19191
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+      "seconds": 5,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> Sorry about that. I was asking about the file that handles speech recognition. I noticed you load the faster-whisper model on every single request. Wouldn't that significantly increase your latency compared to loading it once at startup?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 1912,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 143
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 867
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "<clears throat> Hi, good morning. We have gone through your profile, especially that interesting Mandi price bot project. Could you start by giving us a brief introduction of yourself and what motivated you to focus on backend development during your internship?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That bot sounds quite useful. I was looking at the code in your speech recognition file, and I noticed the model loads every time a message comes in. Given the latency constraints you mentioned, why did you decide to handle it that way?",
+      "answer": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+      "seconds": 5,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

@@ -43,3 +43,24 @@ def install(board_module):
 
     board_module.looks_like_question = looks_like_question
     return looks_like_question
+
+
+# ---- v2, written AFTER v1 scored 2/12 on the held-out requests ----
+# Keyword lists do not generalise to code-mixed speech. v2 drops the language choice
+# entirely: any short turn (<= 15 words) also goes to the LLM check, whatever it says.
+# Cost: one extra LLM call on short answers. The held-out set was already seen when v2 was
+# written, so its held-out numbers are not a clean test (the rule is length-based, not phrase-based).
+SHORT_TURN_WORDS = 15
+
+
+def install_v2(board_module):
+    v1 = install(board_module)
+
+    def looks_like_question(answer: str, lang: str) -> bool:
+        a = (answer or "").strip()
+        if not a:
+            return False
+        return v1(a, lang) or len(a.split()) <= SHORT_TURN_WORDS
+
+    board_module.looks_like_question = looks_like_question
+    return looks_like_question

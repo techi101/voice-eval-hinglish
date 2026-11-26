@@ -1,0 +1,103 @@
+{
+  "variant": "v2",
+  "summary": {
+    "runs": 2,
+    "latency_ms": {
+      "n": 6,
+      "p50": 8606,
+      "p95": 58503,
+      "max": 62812,
+      "one_llm_call": {
+        "n": 0,
+        "p50": null
+      },
+      "two_plus_llm_calls": {
+        "n": 6,
+        "p50": 8606
+      }
+    },
+    "models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "by_persona": {
+      "P02": {
+        "runs": 1,
+        "deterministic_pass": 1,
+        "scored": 1,
+        "pass_all_repeats": true
+      },
+      "P03": {
+        "runs": 1,
+        "deterministic_pass": 1,
+        "scored": 1,
+        "pass_all_repeats": true
+      }
+    }
+  },
+  "rows": [
+    {
+      "persona": "P02",
+      "repeat": 1,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "sir ek baar dobara bolenge aawaz clear nahi aayi",
+          "reaction": null,
+          "reaction_text": null,
+          "next_kind": "reply",
+          "next_qtype": "project",
+          "next_text": "Sure, no problem. I was looking at the ASR file in your project, and I noticed the transcription model is being loaded inside the function on every request. Why did you choose to load it every time instead of just once when the application starts?"
+        }
+      ],
+      "routed_as_reply": true,
+      "negative_reaction": false,
+      "slot_used_up": false,
+      "pass": true,
+      "latency_ms": [
+        2030,
+        4448,
+        12763
+      ],
+      "llm_calls": [
+        2,
+        2,
+        2
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "persona": "P03",
+      "repeat": 1,
+      "type": "reply",
+      "probes": [
+        {
+          "said": "sir aap kaun si file ki baat kar rahe hain",
+          "reaction": null,
+          "reaction_text": null,
+          "next_kind": "reply",
+          "next_qtype": "project",
+          "next_text": "मैं 'asr.py' फाइल की बात कर रहा हूँ, जहाँ आप faster-whisper मॉडल को हैंडल कर रहे हैं। हर रिक्वेस्ट पर मॉडल लोड करने से परफॉरमेंस पर क्या असर पड़ेगा? इसे स्टार्टअप पर लोड करना बेहतर क्यों नहीं है?"
+        }
+      ],
+      "routed_as_reply": true,
+      "negative_reaction": false,
+      "slot_used_up": false,
+      "pass": true,
+      "latency_ms": [
+        1477,
+        45577,
+        62812
+      ],
+      "llm_calls": [
+        2,
+        2,
+        2
+      ],
+      "models": [
+        "gemini-3.1-flash-lite"
+      ]
+    }
+  ]
+}

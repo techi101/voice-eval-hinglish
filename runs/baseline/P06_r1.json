@@ -1,0 +1,101 @@
+{
+  "persona": "P06",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:20:38+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hi, good to have you here. I see you've worked on a very interesting WhatsApp bot for farmers. Why don't you start by introducing yourself and telling us what motivated you to build this specifically?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2389,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1437
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "That's a solid start. Looking at your Mandi bot's code in the asr file, I noticed you're loading the faster-whisper model every time a request comes in. Don't you think that would add a lot of overhead when multiple farmers message at once?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2599,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1647
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+      "seconds": 5,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "No problem, can you hear me now? I was asking about the asr file in your app folder. You are loading the whisper model inside the request function itself. Won't this make the bot very slow if many farmers message you at the same time?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2648,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1716
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hi, good to have you here. I see you've worked on a very interesting WhatsApp bot for farmers. Why don't you start by introducing yourself and telling us what motivated you to build this specifically?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "That's a solid start. Looking at your Mandi bot's code in the asr file, I noticed you're loading the faster-whisper model every time a request comes in. Don't you think that would add a lot of overhead when multiple farmers message at once?",
+      "answer": "hello sir aapki awaaz cut ho rahi hai phir se boliye",
+      "seconds": 5,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

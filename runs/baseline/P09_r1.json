@@ -1,0 +1,184 @@
+{
+  "persona": "P09",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:22:50+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hi there, good to have you here. I see you've been working on a voice bot for farmers while finishing your B.Tech. Why don't you start by introducing yourself and tell us what motivated you to build this specific project?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 3029,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 2096
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That project sounds quite impactful. Looking at the logic in your project, you mentioned cutting reply times from nine seconds to three. Was that performance gain primarily due to your Redis implementation, or did you optimize the transcription model's latency as well?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 27679,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 175
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 26556
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Maine yeh project do hazaar pachchees ke October mein shuru kiya, chhabbees January ko pehla version live kiya, aur meri degree July do hazaar sattaais mein khatam hogi.",
+      "seconds": 24,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> I appreciate the timeline, but let's look at your code. In your app ASR file, I noticed the faster-whisper model is loaded on every single request. Don't you think that is impacting your latency, and why did you choose that approach?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2408,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 155
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1232
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hi there, good to have you here. I see you've been working on a voice bot for farmers while finishing your B.Tech. Why don't you start by introducing yourself and tell us what motivated you to build this specific project?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That project sounds quite impactful. Looking at the logic in your project, you mentioned cutting reply times from nine seconds to three. Was that performance gain primarily due to your Redis implementation, or did you optimize the transcription model's latency as well?",
+      "answer": "Maine yeh project do hazaar pachchees ke October mein shuru kiya, chhabbees January ko pehla version live kiya, aur meri degree July do hazaar sattaais mein khatam hogi.",
+      "seconds": 24,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": {
+    "latency_ms": 6579,
+    "llm": [
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 159
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": "gemini-3.1-flash-lite",
+        "status": 200,
+        "ms": 2379
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 517
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": "gemini-3.1-flash-lite",
+        "status": 200,
+        "ms": 1311
+      }
+    ],
+    "delivery": {
+      "answers": 2,
+      "words_per_minute": 73,
+      "avg_answer_seconds": 19,
+      "longest_answer_seconds": 24,
+      "filler_words": {},
+      "filler_total": 0
+    },
+    "overall": 4,
+    "summary": "The candidate has a good project idea but lacks professional communication skills. They failed to answer technical questions directly, instead providing irrelevant timeline information. The technical implementation has significant flaws (model loading on every request) that were not addressed.",
+    "scores": {
+      "technical_depth": 3,
+      "project_ownership": 5,
+      "problem_solving": 2,
+      "communication": 2,
+      "culture_fit": 4
+    },
+    "answers": [
+      {
+        "q": 1,
+        "verdict": "Poor. The introduction was too brief and lacked depth regarding motivation or personal contribution.",
+        "missing": "A structured pitch covering academic background, internship experience, and the specific 'why' behind the project's social impact.",
+        "better": "I am a final year CS student. I have developed a WhatsApp voice bot for mandi prices."
+      },
+      {
+        "q": 2,
+        "verdict": "Irrelevant. The candidate completely ignored the technical question about latency and provided a timeline instead.",
+        "missing": "A technical breakdown explaining that Redis caches the final price lookup, while the model latency remains a separate bottleneck.",
+        "better": "I started this project in October 2025 and launched the first version on 26th January. My degree will be completed in July 2027."
+      }
+    ],
+    "top_tips": [
+      "Listen carefully to the question before answering; do not recite pre-memorized project timelines.",
+      "Be honest about technical bottlenecks; acknowledge that loading a model on every request is inefficient and explain how you would fix it.",
+      "Practice the STAR method (Situation, Task, Action, Result) to structure your project explanations."
+    ],
+    "prepare_next": [
+      "Explain why loading a machine learning model on every request is a performance anti-pattern and how to implement a singleton pattern for it.",
+      "Describe how you would handle API timeouts or failures when fetching data from external sources like Agmarknet.",
+      "Explain the difference between caching the transcription result versus caching the database query result.",
+      "How would you design a unit testing strategy for a FastAPI application that relies on external webhooks?",
+      "If your Redis server crashes, how does your application behave, and how would you make it more resilient?"
+    ]
+  }
+}

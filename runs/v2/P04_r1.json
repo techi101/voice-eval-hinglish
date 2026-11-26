@@ -1,0 +1,163 @@
+{
+  "persona": "P04",
+  "repeat": 1,
+  "variant": "v2",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:48:13+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. It is great to have you here today. Could you please start by giving us a brief introduction of yourself, specifically highlighting what drew you toward building the Mandi Price Bot during your final year?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 76934,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 221
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 5147
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 186
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 538
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 75499
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That is an interesting project. I was looking at your code, specifically the transcription file, and I noticed the model loads every time a voice note hits the webhook. Why did you choose that approach instead of keeping it in memory?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 6567,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 382
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 5307
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "सर आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I am referring to the transcription logic in the asr file. If you load the model on every single request, you are adding significant latency. Wouldn't loading it once at startup be more efficient for your use case?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 24216,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 561
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 3533
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 225
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 712
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 17438
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. It is great to have you here today. Could you please start by giving us a brief introduction of yourself, specifically highlighting what drew you toward building the Mandi Price Bot during your final year?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That is an interesting project. I was looking at your code, specifically the transcription file, and I noticed the model loads every time a voice note hits the webhook. Why did you choose that approach instead of keeping it in memory?",
+      "answer": "सर आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": [
+    {
+      "path": "/api/turn",
+      "status": 502,
+      "body": "{\"detail\":\"panel error: Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more ",
+      "ms": 6466
+    }
+  ]
+}

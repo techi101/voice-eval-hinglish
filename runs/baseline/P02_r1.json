@@ -1,0 +1,101 @@
+{
+  "persona": "P02",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:19:50+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hi there, good to have you here. I see you've built a voice bot for farmers and interned at a logistics startup. Why don't you start by introducing yourself and telling us what motivated you to solve this specific problem for the rural community?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2601,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1665
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "That's quite an interesting project. I was looking at your asr.py file, and I noticed you're loading the faster-whisper model every time a request comes in. Why did you choose that approach instead of loading it once when the service starts up?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2202,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1205
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "sir ek baar dobara bolenge aawaz clear nahi aayi",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "No problem, I'll repeat. In your asr file in the app folder, I saw you load the whisper model inside the request function itself. Won't that make every single voice message very slow to process? Why not load it just once at startup?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2494,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1528
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hi there, good to have you here. I see you've built a voice bot for farmers and interned at a logistics startup. Why don't you start by introducing yourself and telling us what motivated you to solve this specific problem for the rural community?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "That's quite an interesting project. I was looking at your asr.py file, and I noticed you're loading the faster-whisper model every time a request comes in. Why did you choose that approach instead of loading it once when the service starts up?",
+      "answer": "sir ek baar dobara bolenge aawaz clear nahi aayi",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

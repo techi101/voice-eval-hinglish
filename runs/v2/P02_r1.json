@@ -1,0 +1,114 @@
+{
+  "persona": "P02",
+  "repeat": 1,
+  "variant": "v2",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:37:41+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello! It's good to have you here. To get us started, could you please introduce yourself and tell us a bit about what sparked your interest in building that Mandi Price Bot during your final year?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2030,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 563
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1115
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That bot sounds quite useful. I was looking through your code in the ASR file, and I noticed you're loading the transcription model on every incoming request. Given that you're aiming for low latency, why did you choose that approach instead of loading it once at startup?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 4448,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 151
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3977
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "sir ek baar dobara bolenge aawaz clear nahi aayi",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Sure, no problem. I was looking at the ASR file in your project, and I noticed the transcription model is being loaded inside the function on every request. Why did you choose to load it every time instead of just once when the application starts?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 12763,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 512
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 11306
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello! It's good to have you here. To get us started, could you please introduce yourself and tell us a bit about what sparked your interest in building that Mandi Price Bot during your final year?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That bot sounds quite useful. I was looking through your code in the ASR file, and I noticed you're loading the transcription model on every incoming request. Given that you're aiming for low latency, why did you choose that approach instead of loading it once at startup?",
+      "answer": "sir ek baar dobara bolenge aawaz clear nahi aayi",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

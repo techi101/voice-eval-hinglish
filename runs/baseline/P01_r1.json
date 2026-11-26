@@ -1,0 +1,101 @@
+{
+  "persona": "P01",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:19:40+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hi there, good to have you here. I see you've been working on some interesting tech for the rural sector. Why don't you start by introducing yourself and tell us what motivated you to build that Mandi Price Bot?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2092,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1709
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year computer science student. My main project is a WhatsApp voice bot that tells farmers the mandi price of a crop when they send a Hindi voice note.",
+      "seconds": 22,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I was looking at the asr file in your app folder. You are loading that faster-whisper model inside the request handler every single time. Wouldn't that add a massive overhead to the response time for the farmers? Why not load it once at startup?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2098,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1637
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "The farmer sends a voice note, the webhook downloads it, faster-whisper transcribes it, I extract the crop and district, check the Redis cache and otherwise call Agmarknet, then reply with text.",
+      "seconds": 31,
+      "probe": false,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I see you mentioned reducing the response time to 3 seconds, but looking at the prices file in your app folder, you've hard-coded a list of just six states. If a farmer from outside those regions queries your bot, how does your system handle that?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2574,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1598
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hi there, good to have you here. I see you've been working on some interesting tech for the rural sector. Why don't you start by introducing yourself and tell us what motivated you to build that Mandi Price Bot?",
+      "answer": "Hi, I am a final year computer science student. My main project is a WhatsApp voice bot that tells farmers the mandi price of a crop when they send a Hindi voice note.",
+      "seconds": 22,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "I was looking at the asr file in your app folder. You are loading that faster-whisper model inside the request handler every single time. Wouldn't that add a massive overhead to the response time for the farmers? Why not load it once at startup?",
+      "answer": "The farmer sends a voice note, the webhook downloads it, faster-whisper transcribes it, I extract the crop and district, check the Redis cache and otherwise call Agmarknet, then reply with text.",
+      "seconds": 31,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

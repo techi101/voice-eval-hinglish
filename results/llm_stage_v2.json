@@ -1,0 +1,961 @@
+{
+  "variant": "v2",
+  "session_lang": "en",
+  "question": "Walk me through what happens between a farmer sending a voice note and getting the price back.",
+  "items": [
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "en",
+      "text": "sorry could you repeat the question",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, no problem. I was asking about the end-to-end flow of your Mandi Price Bot. From the moment a farmer sends that Hindi voice note on WhatsApp, how does your system process it to send the final price back? Can you explain the step-by-step lifecycle of a request?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1556
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hinglish",
+      "text": "sir ek baar dobara bolenge",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure. I want you to explain the end-to-end flow of your Mandi Price Bot: what happens from the moment a farmer sends a voice note until they receive the price reply? Please walk me through the steps.",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 494
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 12316
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hi",
+      "text": "सर एक बार दोबारा बोलेंगे",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, no problem. I want you to explain the entire flow of data from the moment a farmer sends a voice note to your WhatsApp bot until they receive the price reply. Could you walk me through that process?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 183
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1598
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "en",
+      "text": "which file do you mean",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "I am referring to the overall flow in your Mandi Price Bot project, specifically looking at the main file in your app folder. Could you explain the sequence of events from the moment the WhatsApp message hits your server until the price is sent back?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 579
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 16533
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hinglish",
+      "text": "kaun si file ki baat kar rahe hain aap",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "I am referring to the overall flow of your Mandi Price Bot project, specifically the logic inside the main file in your app folder. Could you explain the step-by-step process of how the system handles a voice note from start to finish?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 157
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1344
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hi",
+      "text": "आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "I am not referring to any specific file right now. I just want you to explain the end-to-end flow of your Mandi Price Bot from the moment a farmer sends a voice note until they receive the price. Could you walk me through that process?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 485
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 6583
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "en",
+      "text": "what do you mean by scaling here",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "I haven't mentioned scaling yet. I'm just looking at your Mandi Price Bot project from your dossier. I want to understand the flow of data in your current setup. Can you explain the step-by-step process from the moment the voice note is received until the reply is sent?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1864
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hinglish",
+      "text": "scaling se aapka matlab kya hai",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "I haven't mentioned scaling yet, I just want to understand the request flow. Could you walk me through the steps from the moment a farmer sends that voice note to your FastAPI webhook in the main file, until the final price is sent back?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 154
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 891
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "en",
+      "text": "i didn't understand the question",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "No worries. I want you to explain the end-to-end flow of your Mandi Price Bot. From the moment a farmer sends a voice note on WhatsApp, what specific steps does your code take to process that audio and eventually send back the crop price? Could you walk me through that process?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 536
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1015
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hinglish",
+      "text": "sir question samajh nahi aaya",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "No problem. I want to understand the flow of your Mandi Price Bot. From the moment a farmer sends a voice note on WhatsApp, what technical steps occur in your code until they receive the price? Please explain the journey of that request.",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 177
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 2088
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hi",
+      "text": "सर प्रश्न समझ नहीं आया",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, I mean the end-to-end flow. From the moment a farmer sends that voice note on WhatsApp, what specific steps does your code take—from receiving it in the main file to fetching the price—before the reply is sent back? Could you explain that process step-by-step?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 157
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1066
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "en",
+      "text": "can i take a minute to think",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 183
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1184
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hinglish",
+      "text": "sir ek minute soch sakta hoon",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 145
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1217
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hi",
+      "text": "सर क्या मैं एक मिनट सोच सकता हूँ",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Bilkul, take your time. I just want to understand the flow from the moment a message hits the main file in your app folder until the price is sent back. Please walk me through that process.",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 483
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 429,
+          "ms": 485
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 155
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1188
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "en",
+      "text": "sorry your voice is breaking can you say that again",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, no problem. I was asking about the flow of your Mandi Price Bot. Can you explain the step-by-step process from the moment a farmer sends a voice note on WhatsApp until they receive the price reply?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1440
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hi",
+      "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Oh, sorry about that! I was asking you to explain the complete flow of your Mandi Price Bot: what exactly happens in your system from the moment a farmer sends a voice note until they receive the price reply?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 499
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1468
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "mam thoda slowly bolo na",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, I will speak slower. I want you to explain the complete flow: what happens in your code from the moment a farmer sends a voice note on WhatsApp until they receive the price reply? Please walk me through that process.",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 521
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1256
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "matlab aap pooch rahe ho ki cache kyun lagaya",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "No, I am asking about the end-to-end flow of your Mandi Price Bot project. Specifically, I want to know the sequence of events from when a farmer sends a voice note until they receive the price. Could you please explain the step-by-step process of how your application handles that request?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 511
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1315
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "sir yeh wala question thoda explain kar dijiye",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure. I want you to describe the full data flow for your Mandi Price Bot. Start from when the WhatsApp message hits your main file and explain how the audio is processed and how you finally fetch the price. Can you walk me through that end-to-end process?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 163
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1275
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "ek sec sir network issue tha",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 570
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3832
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "sir hindi mein pooch sakte hain",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, I can explain in Hindi, but for technical discussions, we usually prefer English. Let's stick to English for now. Could you please walk me through the flow from the moment a farmer sends the voice note until they receive the price back?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 174
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1390
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "sir aap asr wali file ki baat kar rahe ho na",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "I am looking at your entire Mandi Price Bot project. In the asr file in your app folder, I see you are loading the model, but I want to understand the full flow first. From the moment the WhatsApp message hits your webhook, how does the data move through your system?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1581
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "haan sir sorry main sun nahi paya",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "No problem at all. I was asking you to explain the end-to-end flow of your Mandi Price Bot, starting from when a farmer sends a voice note until they receive the price. Could you walk me through that process step-by-step?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 137
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1082
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "sir question ek baar aur bata dijiye",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, no problem. I want you to explain the complete flow of the request, starting from when a farmer sends a voice note to your WhatsApp bot, all the way until they receive the price. Can you walk me through that process step-by-step?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 148
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1067
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "mam last part miss ho gaya",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "No problem. I was asking you to explain the end-to-end flow of your Mandi Price Bot, starting from when a farmer sends a voice note on WhatsApp until they receive the price reply. Could you please walk me through those steps?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 153
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 58773
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "kya mujhe code likhna hai ya sirf approach batani hai",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "No, you don't need to write code right now. I just want you to explain the high-level flow of how your system processes the request from start to finish. Could you walk me through the steps that happen from the moment a farmer sends a voice note until they receive the price?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 495
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 8489
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "sir example de sakte hain",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure. Think of a farmer sending a voice note about 'wheat prices in Pune'. I want you to trace the flow from the webhook in your main file through to the final response. Could you explain the step-by-step process for that specific request?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 160
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1154
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "maine redis isliye lagaya kyunki agmarknet bahut slow tha",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 171
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 969
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "sir hash map use karenge aur ek pass mein first repeated element mil jayega",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 180
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1208
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "pehle main whisper ka model har request pe load kar raha tha jo galat tha",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 253
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 17616
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "haan ji team mein teen log the aur backend maine likha",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 488
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1618
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "time complexity o of n hogi aur space bhi o of n",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 500
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 2210
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "agar senior galat kaam bole toh main pehle data ke saath apni baat rakhunga",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 153
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 864
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "the cache key is crop plus district and it expires after six hours",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 157
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1150
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "we used faster whisper small because the large model was too slow on cpu",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 476
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1082
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "farmers in two villages used it during our field visit",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 169
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 9262
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hi",
+      "text": "स्केलिंग से आपका क्या मतलब है",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "I haven't asked about scaling yet. I am interested in the flow of a single request from the voice note to the final price response. Could you please explain the step-by-step process of how your bot handles that message?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 186
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 39199
+        }
+      ]
+    },
+    {
+      "set": "dev",
+      "kind": "request",
+      "script": "hinglish",
+      "text": "sir aapki awaaz cut ho rahi hai phir se boliye",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, sorry about that. I was asking you to explain the end-to-end flow of your WhatsApp voice bot. Specifically, could you walk me through what happens in your code from the moment a farmer sends a voice note until they receive the price back?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 260
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1268
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "request",
+      "script": "hinglish/en",
+      "text": "aapne kya poocha sir",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "Sure, I was asking you to explain the end-to-end flow of your Mandi Price Bot. Specifically, could you walk me through the steps that occur from the moment a farmer sends a voice note until they receive the crop price back on their phone?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 156
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3945
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "i would first write tests for the price fetcher because it has no retry",
+      "gate": true,
+      "treated_as_question": true,
+      "reply": "That is a good engineering instinct, but let's stick to the flow for now. I am looking for the end-to-end request lifecycle, specifically how the system handles the voice note before the price is fetched. Could you walk me through the steps from when the farmer sends the voice note until the price is returned?",
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 477
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1529
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "phir se deploy karne pe bug chala gaya tha kyunki env variable missing tha",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 153
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1057
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "kind": "answer",
+      "script": "hinglish/en",
+      "text": "kaun si crop sabse zyada poochi gayi yeh maine log se nikala tha",
+      "gate": true,
+      "treated_as_question": false,
+      "reply": null,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 163
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1222
+        }
+      ]
+    }
+  ]
+}

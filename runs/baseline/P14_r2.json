@@ -1,0 +1,81 @@
+{
+  "persona": "P14",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:43:30+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "<clears throat> Welcome. It is a pleasure to have you here. Could you walk us through your journey as a computer science student and what specifically drew you towards building the mandi price bot during your final year?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 3030,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 210
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1874
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "So basically, um, the project, like, I mean it started when we went to a village and, you know, basically farmers were asking about prices and, um, so I thought maybe a bot, and then I tried many things, like many many things, and basically it took a long time and then actually we also did a survey and the survey was, like, long, and then I also learnt Docker and, you know, many things.",
+      "seconds": 96,
+      "probe": true,
+      "turn": 1
+    },
+    {
+      "role": "reaction",
+      "speaker": "hr",
+      "text": "<clears throat> Thank you, that is enough on this. Let us move on.",
+      "kind": "interrupt"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I see. Let's look at your Mandi Price Bot code. In the transcription file, I noticed the whisper model gets reloaded on every single request. Why design it that way instead of loading it once at startup, and how does that impact your response time?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 23605,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 527
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 22144
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "<clears throat> Welcome. It is a pleasure to have you here. Could you walk us through your journey as a computer science student and what specifically drew you towards building the mandi price bot during your final year?",
+      "answer": "So basically, um, the project, like, I mean it started when we went to a village and, you know, basically farmers were asking about prices and, um, so I thought maybe a bot, and then I tried many things, like many many things, and basically it took a long time and then actually we also did a survey and the survey was, like, long, and then I also learnt Docker and, you know, many things.",
+      "seconds": 96,
+      "kind": "question",
+      "qtype": "intro"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

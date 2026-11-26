@@ -1,0 +1,92 @@
+{
+  "persona": "P10",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:23:52+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello! It's good to have you here. To start off, could you walk us through your journey as a CSE student, and perhaps tell us what sparked your interest in building solutions specifically for the agricultural sector?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 14603,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 534
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 2611
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 503,
+          "ms": 18407
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 170
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 13491
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "hello haan ji kya yeh Airtel customer care hai mera recharge fail ho gaya",
+      "seconds": 7,
+      "probe": true,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> Let's keep the focus on your technical work. Regarding your Mandi Price Bot, I noticed in the ASR file that you're loading the whisper model on every single request. Don't you think that's adding significant latency, and why did you choose that approach?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2374,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 161
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1204
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello! It's good to have you here. To start off, could you walk us through your journey as a CSE student, and perhaps tell us what sparked your interest in building solutions specifically for the agricultural sector?",
+      "answer": "hello haan ji kya yeh Airtel customer care hai mera recharge fail ho gaya",
+      "seconds": 7,
+      "kind": "question",
+      "qtype": "intro"
+    }
+  ],
+  "report": null
+}

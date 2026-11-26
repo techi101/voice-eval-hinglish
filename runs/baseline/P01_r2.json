@@ -1,0 +1,120 @@
+{
+  "persona": "P01",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:31:08+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "<clears throat> Welcome. It is nice to have you here today. Could you walk me through your journey as a computer science student and what motivated you to build that voice bot for farmers?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 3508,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 170
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 2299
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year computer science student. My main project is a WhatsApp voice bot that tells farmers the mandi price of a crop when they send a Hindi voice note.",
+      "seconds": 22,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> Interesting project. Looking at your voice bot code, I noticed you're loading the faster-whisper model inside the transcription script every time a request comes in. Why did you choose that approach instead of loading the model once when the application starts?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 5377,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 174
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 4265
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "The farmer sends a voice note, the webhook downloads it, faster-whisper transcribes it, I extract the crop and district, check the Redis cache and otherwise call Agmarknet, then reply with text.",
+      "seconds": 31,
+      "probe": false,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> I see. But loading a heavy model on every request is quite resource-intensive. In the transcription script, why didn't you initialize the model once at startup instead of inside the function processing each request?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2201,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 177
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1093
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "<clears throat> Welcome. It is nice to have you here today. Could you walk me through your journey as a computer science student and what motivated you to build that voice bot for farmers?",
+      "answer": "Hi, I am a final year computer science student. My main project is a WhatsApp voice bot that tells farmers the mandi price of a crop when they send a Hindi voice note.",
+      "seconds": 22,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> Interesting project. Looking at your voice bot code, I noticed you're loading the faster-whisper model inside the transcription script every time a request comes in. Why did you choose that approach instead of loading the model once when the application starts?",
+      "answer": "The farmer sends a voice note, the webhook downloads it, faster-whisper transcribes it, I extract the crop and district, check the Redis cache and otherwise call Agmarknet, then reply with text.",
+      "seconds": 31,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

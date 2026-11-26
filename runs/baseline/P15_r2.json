@@ -1,0 +1,133 @@
+{
+  "persona": "P15",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:44:04+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "नमस्ते। स्वागत है आपका। आपके प्रोफाइल में 'मंडी प्राइस बॉट' और आपकी इंटर्नशिप काफी दिलचस्प लगी। क्या आप अपने बारे में और अपनी इन तकनीकी रुचियों के बारे में थोड़ा विस्तार से बता सकते हैं?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 3263,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 155
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 1588
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 136
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 603
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1625
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "नमस्ते सर, मैं कंप्यूटर साइंस फाइनल ईयर में हूँ और मैंने किसानों के लिए एक व्हाट्सएप वॉइस बॉट बनाया है।",
+      "seconds": 15,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "आपके 'मंडी प्राइस बॉट' में आपने Redis इस्तेमाल करके रिस्पॉन्स टाइम 9 सेकंड से घटाकर 3 सेकंड कर दिया, ये काफी इम्प्रेसिव है। पर मैंने देखा कि आपकी asr file में मॉडल हर रिक्वेस्ट पर लोड हो रहा है। क्या आपने सोचा है कि इससे परफॉरमेंस पर क्या असर पड़ेगा?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2963,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 2076
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "माफ़ कीजिए सर, आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "मैं आपके 'Mandi Price Bot' प्रोजेक्ट की 'asr' फाइल के बारे में बात कर रहा हूँ। इसमें मॉडल हर रिक्वेस्ट पर लोड हो रहा है, जो परफॉरमेंस के लिए सही नहीं है। क्या आपने इस अप्रोच के असर के बारे में सोचा है?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 3294,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 541
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1813
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "नमस्ते। स्वागत है आपका। आपके प्रोफाइल में 'मंडी प्राइस बॉट' और आपकी इंटर्नशिप काफी दिलचस्प लगी। क्या आप अपने बारे में और अपनी इन तकनीकी रुचियों के बारे में थोड़ा विस्तार से बता सकते हैं?",
+      "answer": "नमस्ते सर, मैं कंप्यूटर साइंस फाइनल ईयर में हूँ और मैंने किसानों के लिए एक व्हाट्सएप वॉइस बॉट बनाया है।",
+      "seconds": 15,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "आपके 'मंडी प्राइस बॉट' में आपने Redis इस्तेमाल करके रिस्पॉन्स टाइम 9 सेकंड से घटाकर 3 सेकंड कर दिया, ये काफी इम्प्रेसिव है। पर मैंने देखा कि आपकी asr file में मॉडल हर रिक्वेस्ट पर लोड हो रहा है। क्या आपने सोचा है कि इससे परफॉरमेंस पर क्या असर पड़ेगा?",
+      "answer": "माफ़ कीजिए सर, आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": [
+    {
+      "path": "/api/turn",
+      "status": 502,
+      "body": "{\"detail\":\"panel error: Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more ",
+      "ms": 2840
+    }
+  ]
+}

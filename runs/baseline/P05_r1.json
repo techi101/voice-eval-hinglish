@@ -1,0 +1,107 @@
+{
+  "persona": "P05",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:20:29+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello! It is a pleasure to meet you. Please, walk me through your journey as a CS student, and tell me what motivated you to focus your efforts on a project specifically for the farming community.",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2120,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 160
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1005
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "That sounds like a very practical use case. Looking at your asr file in the app folder, I noticed you are loading the faster-whisper model inside the request handler every time. Don't you think that would significantly slow down the response for the farmers?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2763,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1828
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "",
+      "seconds": 20,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "hr",
+      "text": "<sigh> All right.",
+      "kind": "short"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Since you are already using Redis for caching prices, I was looking at the cache file in your app folder. You have set a fixed six-hour expiry for all data. Why choose six hours specifically, and how do you handle cases where the Agmarknet data hasn't updated yet?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2699,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1763
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello! It is a pleasure to meet you. Please, walk me through your journey as a CS student, and tell me what motivated you to focus your efforts on a project specifically for the farming community.",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "That sounds like a very practical use case. Looking at your asr file in the app folder, I noticed you are loading the faster-whisper model inside the request handler every time. Don't you think that would significantly slow down the response for the farmers?",
+      "answer": "",
+      "seconds": 20,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

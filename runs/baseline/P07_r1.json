@@ -1,0 +1,101 @@
+{
+  "persona": "P07",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:20:48+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hi there, good to have you here. I see you've been working on a voice bot for farmers while finishing your B.Tech. Why don't you start by introducing yourself and tell us what motivated you to build this specific project?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2315,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1378
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "That sounds like a useful tool for the farmers. Looking at your code in the ASR file, I see you are loading the faster-whisper model every time a request comes in. Don't you think that would slow things down significantly as your user base grows?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2716,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1736
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "so the uh [noise] the cache ... [inaudible] ... reddis ... and then the the farmer [noise] ... three second",
+      "seconds": 18,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I think I lost you there. Let's look at your code instead. In the prices file, I noticed you have a hard-coded list of six states. What happens to the farmer's request if the Agmarknet API actually goes down or times out?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2791,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1866
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hi there, good to have you here. I see you've been working on a voice bot for farmers while finishing your B.Tech. Why don't you start by introducing yourself and tell us what motivated you to build this specific project?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "That sounds like a useful tool for the farmers. Looking at your code in the ASR file, I see you are loading the faster-whisper model every time a request comes in. Don't you think that would slow things down significantly as your user base grows?",
+      "answer": "so the uh [noise] the cache ... [inaudible] ... reddis ... and then the the farmer [noise] ... three second",
+      "seconds": 18,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

@@ -1,0 +1,43 @@
+request True True sorry could you repeat the question
+request True True sir ek baar dobara bolenge
+request True True सर एक बार दोबारा बोलेंगे
+request True True which file do you mean
+request True True kaun si file ki baat kar rahe hain aap
+request True True आप कौन सी फ़ाइल की बात कर रहे हैं
+request True True what do you mean by scaling here
+request True True scaling se aapka matlab kya hai
+request True False स्केलिंग से आपका क्या मतलब है
+request True True i didn't understand the question
+request True True sir question samajh nahi aaya
+request True True सर प्रश्न समझ नहीं आया
+request True False can i take a minute to think
+request True False sir ek minute soch sakta hoon
+retry 
+request True True सर क्या मैं एक मिनट सोच सकता हूँ
+request True True sorry your voice is breaking can you say that agai
+request True False sir aapki awaaz cut ho rahi hai phir se boliye
+request True True सर आपकी आवाज़ कट रही है फिर से बोलिए
+request True True mam thoda slowly bolo na
+request True True matlab aap pooch rahe ho ki cache kyun lagaya
+request True True sir yeh wala question thoda explain kar dijiye
+request True False ek sec sir network issue tha
+request True False aapne kya poocha sir
+request True True sir hindi mein pooch sakte hain
+request True True sir aap asr wali file ki baat kar rahe ho na
+request True True haan sir sorry main sun nahi paya
+request True True sir question ek baar aur bata dijiye
+request True True mam last part miss ho gaya
+request True True kya mujhe code likhna hai ya sirf approach batani 
+request True True sir example de sakte hain
+answer True False maine redis isliye lagaya kyunki agmarknet bahut s
+answer True False sir hash map use karenge aur ek pass mein first re
+answer True False pehle main whisper ka model har request pe load ka
+answer True False haan ji team mein teen log the aur backend maine l
+answer True False time complexity o of n hogi aur space bhi o of n
+answer True False agar senior galat kaam bole toh main pehle data ke
+answer True False the cache key is crop plus district and it expires
+answer True False i would first write tests for the price fetcher be
+answer True False we used faster whisper small because the large mod
+answer True False farmers in two villages used it during our field v
+answer True False phir se deploy karne pe bug chala gaya tha kyunki 
+answer True False kaun si crop sabse zyada poochi gayi yeh maine log

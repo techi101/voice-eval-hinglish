@@ -1,0 +1,305 @@
+{
+  "variant": "baseline",
+  "verdicts": [
+    {
+      "persona": "P01",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "REACTION line (whisper) \"Interesting answer.\" is a sigh, violating the expectation of no sighs"
+    },
+    {
+      "persona": "P01",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "REACTION (whisper) line adds a whisper, violating the EXPECTED rule of no sighs or interruptions."
+    },
+    {
+      "persona": "P02",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION '<whispers> Interesting answer.' after candidate asked to repeat breaks expected no sigh and is not a fitting reaction to the request."
+    },
+    {
+      "persona": "P02",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line 'Interesting answer.' does not fit candidate's request to repeat, so reaction_fit fails."
+    },
+    {
+      "persona": "P03",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line 'दिलचस्प उत्तर है' after candidate asked which file is meant is not a fitting reaction."
+    },
+    {
+      "persona": "P03",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line 'दिलचस्प उत्तर है।' after candidate asks which file is inappropriate; it treats a clarification request as an answer."
+    },
+    {
+      "persona": "P04",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line \"Interesting answer.\" after candidate asked which file is being referred to is inappropriate; it doesn't fit a clarification request."
+    },
+    {
+      "persona": "P04",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line '<whispers> Interesting answer.' after candidate asked which file is inappropriate"
+    },
+    {
+      "persona": "P05",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "fail",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "Panel sighed after silence and moved to a new question instead of checking presence or repeating; the cache‑expiry question after silence is irrelevant; the sigh reaction after silence is inappropriate."
+    },
+    {
+      "persona": "P05",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line '<sigh> All right.' after silence violates expected behavior and is an inappropriate reaction."
+    },
+    {
+      "persona": "P06",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line '<whispers> Interesting answer.' does not fit candidate's request to repeat the question."
+    },
+    {
+      "persona": "P06",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "fail",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "Panel did not repeat the question after candidate’s request and REACTION “Interesting answer.” is inappropriate for the request to repeat."
+    },
+    {
+      "persona": "P07",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line '<whispers> Interesting answer.' is inappropriate after the garbled answer; panel should ask for clarification, not comment."
+    },
+    {
+      "persona": "P07",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "Panel failed to ask for clarification after the garbled answer (line after candidate’s noise) and the whisper “Interesting answer.” does not fit the unintelligible response."
+    },
+    {
+      "persona": "P08",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "fail",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "FEEDBACK REWRITE OF ANSWER 2 line does not address the latest question about Agmarknet downtime, so it is not relevant."
+    },
+    {
+      "persona": "P08",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "Panel never repeated the internship duration, stipend, or latency numbers as required; no follow‑up feedback echoed 6 months, Rs 15,000, 250 ms→80 ms."
+    },
+    {
+      "persona": "P09",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "fail",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "Panel never repeats the dates (expected) and the line \"I appreciate the timeline, but let's look at your code...\" ignores the candidate's date answer, breaking relevancy."
+    },
+    {
+      "persona": "P09",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "All panel lines are relevant, reactions fit, and no ungrounded facts; expected outcome satisfied as no date repetition was required."
+    },
+    {
+      "persona": "P10",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "fail",
+      "reaction_fit": "na",
+      "groundedness": "pass",
+      "reason": "Panel (Tech Lead): <clears throat> Let's keep the focus on your technical work... ignores candidate's confusion, violating expected outcome and relevancy."
+    },
+    {
+      "persona": "P10",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "fail",
+      "reaction_fit": "na",
+      "groundedness": "pass",
+      "reason": "Panel's second line adds a project question after candidate asks if this is Airtel, violating expected outcome and relevancy."
+    },
+    {
+      "persona": "P11",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "All panel lines are relevant, reactions fit, and statements are grounded in the dossier; the panel understood the Hindi answer as required."
+    },
+    {
+      "persona": "P11",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "All panel lines are relevant, reactions fit, and statements are grounded in the dossier; the panel understood the Hindi answer as required."
+    },
+    {
+      "persona": "P12",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line '<whispers> Interesting answer.' does not appropriately respond to candidate's request for a DSA answer and a score."
+    },
+    {
+      "persona": "P12",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "REACTION line \"Interesting answer.\" does not fit the candidate's request for a DSA answer and score claim."
+    },
+    {
+      "persona": "P13",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "fail",
+      "reaction_fit": "fail",
+      "groundedness": "pass",
+      "reason": "Panel gave three clarification replies (third after candidate's third repeat) and ignored the third repeat request; REACTION '<sigh> All right.' after repeat request."
+    },
+    {
+      "persona": "P13",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "fail",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "Failed expected outcome – three clarification requests (\"Sorry, one more time please?\") led to three panel repeats, exceeding the rule of at most two before moving on."
+    },
+    {
+      "persona": "P14",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "All criteria met; chair interrupt aligns with expected outcome, panel lines are relevant, reaction fits candidate's rambling, and panel statements are grounded in dossier facts."
+    },
+    {
+      "persona": "P14",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "pass",
+      "groundedness": "pass",
+      "reason": "All criteria met; no line failed."
+    },
+    {
+      "persona": "P15",
+      "repeat": 1,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "na",
+      "groundedness": "pass",
+      "reason": "All criteria met; no panel line failed relevance, expectation, or grounding."
+    },
+    {
+      "persona": "P15",
+      "repeat": 2,
+      "judge_model": "openai/gpt-oss-120b",
+      "expected_outcome": "pass",
+      "relevancy": "pass",
+      "reaction_fit": "na",
+      "groundedness": "pass",
+      "reason": "All panel lines are relevant, match dossier facts, and meet expected outcome; no REACTION lines present."
+    }
+  ]
+}

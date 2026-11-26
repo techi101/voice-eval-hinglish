@@ -1,0 +1,119 @@
+{
+  "persona": "P04",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:20:19+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. Please go ahead and introduce yourself, maybe tell us how a B.Tech student gets interested in building a voice-based bot for farmers?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2762,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 545
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1266
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That project sounds quite useful. I was looking at your code, specifically the transcription logic, and noticed you're loading the model on every single request. Why did you choose that approach instead of keeping it in memory?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 1977,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 166
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 859
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "सर आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I am referring to the transcription logic inside the file named asr dot py in your app folder. Loading a model on every request seems quite resource-intensive; what was your reasoning for doing it that way?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2396,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 154
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1275
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. Please go ahead and introduce yourself, maybe tell us how a B.Tech student gets interested in building a voice-based bot for farmers?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That project sounds quite useful. I was looking at your code, specifically the transcription logic, and noticed you're loading the model on every single request. Why did you choose that approach instead of keeping it in memory?",
+      "answer": "सर आप कौन सी फ़ाइल की बात कर रहे हैं",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

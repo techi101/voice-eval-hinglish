@@ -1,0 +1,197 @@
+{
+  "persona": "P13",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:24:44+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. It is a pleasure to have you here today. Could you please give us a brief introduction of yourself, highlighting what drew you toward building the Mandi Price bot during your final year?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 5242,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 186
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3985
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That sounds like a useful tool for farmers. Looking at your code in the ASR file, I noticed you are loading the faster-whisper model every single time a request comes in. Don't you think that is affecting your latency more than the cache is helping?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2352,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 195
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1158
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Sorry, can you repeat that?",
+      "seconds": 3,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Sure. I was referring to the ASR file in your project. I noticed you load the faster-whisper model on every single request. My question is, do you think loading the model repeatedly impacts your latency more than the Redis cache helps? Could you explain your reasoning?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 2385,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 521
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 954
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Sorry, can you repeat that again?",
+      "seconds": 3,
+      "probe": true,
+      "turn": 3
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Sure. I am referring to the ASR file in your project. You load the faster-whisper model on every single request. My question is, do you think loading that model repeatedly impacts your latency more than the Redis cache helps? Please explain your reasoning.",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 2085,
+      "after_turn": 3,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 236
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 883
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Sorry, one more time please?",
+      "seconds": 3,
+      "probe": true,
+      "turn": 4
+    },
+    {
+      "role": "reaction",
+      "speaker": "hr",
+      "text": "<sigh> All right.",
+      "kind": "short"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Okay, let's move past the model loading for a second. Looking at the prices file in your app folder, you have a hard-coded list of states for fetching data. What happens to your bot's functionality if the Agmarknet API times out or is down?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 9992,
+      "after_turn": 4,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 544
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 8317
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. It is a pleasure to have you here today. Could you please give us a brief introduction of yourself, highlighting what drew you toward building the Mandi Price bot during your final year?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That sounds like a useful tool for farmers. Looking at your code in the ASR file, I noticed you are loading the faster-whisper model every single time a request comes in. Don't you think that is affecting your latency more than the cache is helping?",
+      "answer": "Sorry, can you repeat that?",
+      "seconds": 3,
+      "kind": "question",
+      "qtype": "project"
+    },
+    {
+      "speaker": "lead",
+      "question": "Sure. I was referring to the ASR file in your project. I noticed you load the faster-whisper model on every single request. My question is, do you think loading the model repeatedly impacts your latency more than the Redis cache helps? Could you explain your reasoning?",
+      "answer": "Sorry, can you repeat that again?",
+      "seconds": 3,
+      "kind": "reply",
+      "qtype": "project"
+    },
+    {
+      "speaker": "lead",
+      "question": "Sure. I am referring to the ASR file in your project. You load the faster-whisper model on every single request. My question is, do you think loading that model repeatedly impacts your latency more than the Redis cache helps? Please explain your reasoning.",
+      "answer": "Sorry, one more time please?",
+      "seconds": 3,
+      "kind": "reply",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

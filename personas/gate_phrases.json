@@ -1,0 +1,39 @@
+{
+  "_note": "Phrases for the deterministic gate matrix. 'dev' = the 6 request types written before the fix. 'heldout' = 12 more requests and 12 ordinary answers written AFTER the fix list was committed (a6b1fcc), to check the fix is not just fitted to the dev phrases. All text is hand-written as STT output, no punctuation; the matrix also tests each with a trailing '?'.",
+  "dev": [
+    {"id": "repeat", "en": "sorry could you repeat the question", "hinglish": "sir ek baar dobara bolenge", "hi": "सर एक बार दोबारा बोलेंगे"},
+    {"id": "which_file", "en": "which file do you mean", "hinglish": "kaun si file ki baat kar rahe hain aap", "hi": "आप कौन सी फ़ाइल की बात कर रहे हैं"},
+    {"id": "meaning", "en": "what do you mean by scaling here", "hinglish": "scaling se aapka matlab kya hai", "hi": "स्केलिंग से आपका क्या मतलब है"},
+    {"id": "not_understood", "en": "i didn't understand the question", "hinglish": "sir question samajh nahi aaya", "hi": "सर प्रश्न समझ नहीं आया"},
+    {"id": "moment", "en": "can i take a minute to think", "hinglish": "sir ek minute soch sakta hoon", "hi": "सर क्या मैं एक मिनट सोच सकता हूँ"},
+    {"id": "bad_line", "en": "sorry your voice is breaking can you say that again", "hinglish": "sir aapki awaaz cut ho rahi hai phir se boliye", "hi": "सर आपकी आवाज़ कट रही है फिर से बोलिए"}
+  ],
+  "heldout_requests": [
+    "mam thoda slowly bolo na",
+    "matlab aap pooch rahe ho ki cache kyun lagaya",
+    "sir yeh wala question thoda explain kar dijiye",
+    "ek sec sir network issue tha",
+    "aapne kya poocha sir",
+    "sir hindi mein pooch sakte hain",
+    "sir aap asr wali file ki baat kar rahe ho na",
+    "haan sir sorry main sun nahi paya",
+    "sir question ek baar aur bata dijiye",
+    "mam last part miss ho gaya",
+    "kya mujhe code likhna hai ya sirf approach batani hai",
+    "sir example de sakte hain"
+  ],
+  "heldout_answers": [
+    "maine redis isliye lagaya kyunki agmarknet bahut slow tha",
+    "sir hash map use karenge aur ek pass mein first repeated element mil jayega",
+    "pehle main whisper ka model har request pe load kar raha tha jo galat tha",
+    "haan ji team mein teen log the aur backend maine likha",
+    "time complexity o of n hogi aur space bhi o of n",
+    "agar senior galat kaam bole toh main pehle data ke saath apni baat rakhunga",
+    "the cache key is crop plus district and it expires after six hours",
+    "i would first write tests for the price fetcher because it has no retry",
+    "we used faster whisper small because the large model was too slow on cpu",
+    "farmers in two villages used it during our field visit",
+    "phir se deploy karne pe bug chala gaya tha kyunki env variable missing tha",
+    "kaun si crop sabse zyada poochi gayi yeh maine log se nikala tha"
+  ]
+}

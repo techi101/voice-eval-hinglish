@@ -1,0 +1,120 @@
+{
+  "persona": "P05",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:35:43+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. Please go ahead and introduce yourself, maybe focus on how your experience with the Pune logistics startup helped shape your interest in building practical tools like the Mandi Price Bot.",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 7041,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 154
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 5929
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That project sounds interesting. I noticed in your voice processing script, you're loading the whisper model on every single request. Why did you choose that approach instead of keeping it in memory at startup, and how does that impact your latency?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2486,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 517
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1037
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "",
+      "seconds": 20,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "hr",
+      "text": "<sigh> All right.",
+      "kind": "short"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> I see. Let's look at the speech recognition script, the ASR file in your app folder. If you load that model on every single request, how are you handling the memory overhead, and does that choice contribute to the latency you're trying to optimize?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 3840,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 143
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 2743
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. Please go ahead and introduce yourself, maybe focus on how your experience with the Pune logistics startup helped shape your interest in building practical tools like the Mandi Price Bot.",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That project sounds interesting. I noticed in your voice processing script, you're loading the whisper model on every single request. Why did you choose that approach instead of keeping it in memory at startup, and how does that impact your latency?",
+      "answer": "",
+      "seconds": 20,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

@@ -1,0 +1,240 @@
+{
+  "persona": "P08",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:43:01+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "<clears throat> Welcome. It's nice to meet you. To start us off, could you please walk me through your journey as a CS student, and perhaps tell me what motivated you to focus on building solutions for farmers?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2197,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 235
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1081
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That sounds like a useful tool. Looking at your code in the ASR file, I noticed you are loading the whisper model on every request. Why did you choose to do that, and how does it affect your response latency?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2543,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 260
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1284
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Meri internship chhe mahine ki thi, stipend pandrah hazaar tha, aur maine API latency dhai sau millisecond se ghata ke assi millisecond kar di Redis cache laga ke.",
+      "seconds": 26,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That is interesting, but let's stick to the code. In the ASR file, you are loading the model on every single request. Don't you think that is causing a massive bottleneck, and why not keep the model in memory instead?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2387,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 163
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1300
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "<clears throat> Welcome. It's nice to meet you. To start us off, could you please walk me through your journey as a CS student, and perhaps tell me what motivated you to focus on building solutions for farmers?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That sounds like a useful tool. Looking at your code in the ASR file, I noticed you are loading the whisper model on every request. Why did you choose to do that, and how does it affect your response latency?",
+      "answer": "Meri internship chhe mahine ki thi, stipend pandrah hazaar tha, aur maine API latency dhai sau millisecond se ghata ke assi millisecond kar di Redis cache laga ke.",
+      "seconds": 26,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": {
+    "latency_ms": 12956,
+    "llm": [
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 163
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": "gemini-3.1-flash-lite",
+        "status": 200,
+        "ms": 2408
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 179
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 201
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": null,
+        "status": 503,
+        "ms": 7965
+      },
+      {
+        "model": "gemini-flash-latest",
+        "model_version": null,
+        "status": 429,
+        "ms": 190
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 245
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": "gemini-3.1-flash-lite",
+        "status": 200,
+        "ms": 8579
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 535
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": "gemini-3.1-flash-lite",
+        "status": 200,
+        "ms": 1830
+      }
+    ],
+    "delivery": {
+      "answers": 2,
+      "words_per_minute": 69,
+      "avg_answer_seconds": 20,
+      "longest_answer_seconds": 26,
+      "filler_words": {},
+      "filler_total": 0
+    },
+    "overall": 4,
+    "summary": "The candidate has a good project idea but lacks technical depth and professional communication skills. The answers were evasive, irrelevant to the questions asked, and showed a lack of understanding of the codebase's performance bottlenecks.",
+    "scores": {
+      "technical_depth": 3,
+      "project_ownership": 5,
+      "problem_solving": 3,
+      "communication": 2,
+      "culture_fit": 4
+    },
+    "answers": [
+      {
+        "q": 1,
+        "verdict": "Poor. The answer was too brief and failed to address the 'journey' or the 'motivation' aspects.",
+        "missing": "A structured narrative covering academic interests, the inspiration behind the farmer-centric project, and how the internship shaped their professional goals.",
+        "better": "I am a final year computer science student. I have developed a WhatsApp voice bot for mandi prices."
+      },
+      {
+        "q": 2,
+        "verdict": "Irrelevant/Evasive. The candidate ignored the technical question about model loading and provided unrelated metrics about internship stipend and latency.",
+        "missing": "An explanation of the overhead of loading a model into memory, the concept of singleton patterns or model persistence, and an acknowledgment of the latency impact.",
+        "better": "During my six-month internship with a fifteen thousand stipend, I optimized API latency. I achieved this by reducing it from two hundred fifty milliseconds to eighty milliseconds using a Redis cache."
+      }
+    ],
+    "top_tips": [
+      "Listen carefully to the question before answering; do not pivot to rehearsed talking points if they do not address the query.",
+      "Be honest about technical shortcomings in your code; if you don't know why something is slow, say you'd like to investigate it.",
+      "Maintain a professional tone; avoid bringing up stipend details in a technical interview."
+    ],
+    "prepare_next": [
+      "Explain the lifecycle of a FastAPI application and why loading heavy models at the request level is a performance anti-pattern.",
+      "How would you implement a retry mechanism with exponential backoff for the Agmarknet API integration?",
+      "Describe how you would write unit tests for your FastAPI endpoints and why testing is critical for production-grade code.",
+      "Explain the difference between caching the transcription result versus caching the final price data in Redis.",
+      "What are the trade-offs between using a small versus large Whisper model in a real-time voice application?"
+    ]
+  },
+  "api_errors": [
+    {
+      "path": "/api/report",
+      "status": 500,
+      "body": "Internal Server Error",
+      "ms": 94609
+    },
+    {
+      "path": "/api/report",
+      "status": 502,
+      "body": "{\"detail\":\"Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more information o",
+      "ms": 9290
+    }
+  ]
+}

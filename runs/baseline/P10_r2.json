@@ -1,0 +1,75 @@
+{
+  "persona": "P10",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:34:55+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. Please go ahead and introduce yourself, maybe tell us how your internship experience in Pune helped shape your interest in building practical tools like the Mandi Price Bot?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 4238,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 248
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3046
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "hello haan ji kya yeh Airtel customer care hai mera recharge fail ho gaya",
+      "seconds": 7,
+      "probe": true,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> Sorry, I think there is some confusion, this is a technical interview for a software role. Let's refocus. Looking at your Mandi Price Bot, you mentioned in your documentation that you load the transcription model inside your ASR file on every request. Don't you think that's hurting your latency?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 37553,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 502
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 36104
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. Please go ahead and introduce yourself, maybe tell us how your internship experience in Pune helped shape your interest in building practical tools like the Mandi Price Bot?",
+      "answer": "hello haan ji kya yeh Airtel customer care hai mera recharge fail ho gaya",
+      "seconds": 7,
+      "kind": "question",
+      "qtype": "intro"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

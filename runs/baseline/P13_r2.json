@@ -1,0 +1,204 @@
+{
+  "persona": "P13",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:37:52+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. Please tell us a bit about yourself and what sparked your interest in building that WhatsApp voice bot for farmers during your final year.",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2195,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 218
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1056
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "In your Mandi Price Bot, you've mentioned bringing down reply times from nine to three seconds using Redis. Could you walk us through where that initial nine-second latency was actually coming from?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 54958,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 225
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 32273
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": "gemini-3.8-flash",
+          "status": 200,
+          "ms": 21533
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Sorry, can you repeat that?",
+      "seconds": 3,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Sure. I was asking about your Mandi Price Bot project. You mentioned that you reduced the response time from nine seconds to three seconds by using Redis. Can you explain where that original nine-second delay was coming from?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 2062,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 158
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1006
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Sorry, can you repeat that again?",
+      "seconds": 3,
+      "probe": true,
+      "turn": 3
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Sure. In your Mandi Price Bot project, you mentioned that implementing Redis reduced the response time from nine seconds down to three. I am curious to know, what was causing that initial nine-second delay before you added the cache?",
+      "kind": "reply",
+      "qtype": "project",
+      "latency_ms": 2581,
+      "after_turn": 3,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 507
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1128
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Sorry, one more time please?",
+      "seconds": 3,
+      "probe": true,
+      "turn": 4
+    },
+    {
+      "role": "reaction",
+      "speaker": "hr",
+      "text": "<sigh> All right.",
+      "kind": "short"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> Let's move on. Looking at the speech recognition logic in your speech recognition file, I noticed the model is reloaded on every request. Wouldn't that be a massive performance bottleneck, and how exactly does that impact your overall response time?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2283,
+      "after_turn": 4,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 236
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1153
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. Please tell us a bit about yourself and what sparked your interest in building that WhatsApp voice bot for farmers during your final year.",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "In your Mandi Price Bot, you've mentioned bringing down reply times from nine to three seconds using Redis. Could you walk us through where that initial nine-second latency was actually coming from?",
+      "answer": "Sorry, can you repeat that?",
+      "seconds": 3,
+      "kind": "question",
+      "qtype": "project"
+    },
+    {
+      "speaker": "lead",
+      "question": "Sure. I was asking about your Mandi Price Bot project. You mentioned that you reduced the response time from nine seconds to three seconds by using Redis. Can you explain where that original nine-second delay was coming from?",
+      "answer": "Sorry, can you repeat that again?",
+      "seconds": 3,
+      "kind": "reply",
+      "qtype": "project"
+    },
+    {
+      "speaker": "lead",
+      "question": "Sure. In your Mandi Price Bot project, you mentioned that implementing Redis reduced the response time from nine seconds down to three. I am curious to know, what was causing that initial nine-second delay before you added the cache?",
+      "answer": "Sorry, one more time please?",
+      "seconds": 3,
+      "kind": "reply",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}

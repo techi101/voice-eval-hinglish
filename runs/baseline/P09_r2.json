@@ -1,0 +1,246 @@
+{
+  "persona": "P09",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:34:11+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. Please tell us a bit about yourself and what motivated you to focus your final year project on solving agricultural price discovery for farmers.",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 1608,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 142
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1108
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That project sounds quite useful. I was looking at your code in the ASR file, and I noticed you're loading the whisper model on every single request. Why did you choose that approach, and how does it affect your response time?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 4030,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 509
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3106
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Maine yeh project do hazaar pachchees ke October mein shuru kiya, chhabbees January ko pehla version live kiya, aur meri degree July do hazaar sattaais mein khatam hogi.",
+      "seconds": 24,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> I understand, but let's focus back on the code. In the ASR file, you're reloading the model on every single request. Won't that significantly bloat your latency? Why didn't you load it once at startup?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 3649,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 259
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 2327
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. Please tell us a bit about yourself and what motivated you to focus your final year project on solving agricultural price discovery for farmers.",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That project sounds quite useful. I was looking at your code in the ASR file, and I noticed you're loading the whisper model on every single request. Why did you choose that approach, and how does it affect your response time?",
+      "answer": "Maine yeh project do hazaar pachchees ke October mein shuru kiya, chhabbees January ko pehla version live kiya, aur meri degree July do hazaar sattaais mein khatam hogi.",
+      "seconds": 24,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": {
+    "latency_ms": 7964,
+    "llm": [
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 162
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": null,
+        "status": 429,
+        "ms": 121
+      },
+      {
+        "model": "gemini-flash-latest",
+        "model_version": null,
+        "status": 503,
+        "ms": 796
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 159
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": null,
+        "status": 429,
+        "ms": 330
+      },
+      {
+        "model": "gemini-flash-latest",
+        "model_version": null,
+        "status": 503,
+        "ms": 88411
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 193
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": "gemini-3.1-flash-lite",
+        "status": 200,
+        "ms": 2924
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 509
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": null,
+        "status": 503,
+        "ms": 1022
+      },
+      {
+        "model": "gemini-flash-latest",
+        "model_version": null,
+        "status": 503,
+        "ms": 1512
+      }
+    ],
+    "delivery": {
+      "answers": 2,
+      "words_per_minute": 73,
+      "avg_answer_seconds": 19,
+      "longest_answer_seconds": 24,
+      "filler_words": {},
+      "filler_total": 0
+    },
+    "overall": 4,
+    "summary": "The candidate has a good practical project but lacks technical depth and professional communication skills. The responses were evasive, irrelevant to the technical questions asked, and showed a lack of understanding of basic software engineering principles like model lifecycle management.",
+    "scores": {
+      "technical_depth": 3,
+      "project_ownership": 5,
+      "problem_solving": 3,
+      "communication": 2,
+      "culture_fit": 4
+    },
+    "answers": [
+      {
+        "q": 1,
+        "verdict": "Weak. The answer was too brief and failed to articulate the 'why' behind the project or the impact on the farmers.",
+        "missing": "A structured introduction covering academic background, internship experience, and a clear 'problem-solution' narrative for the project.",
+        "better": ""
+      },
+      {
+        "q": 2,
+        "verdict": "Poor. The candidate completely ignored the technical question about model loading and provided irrelevant information about dates.",
+        "missing": "An acknowledgment of the performance bottleneck (latency) and an explanation of why loading the model once at startup (singleton pattern) is necessary.",
+        "better": ""
+      }
+    ],
+    "top_tips": [
+      "Listen carefully to the question before answering; if you don't know the answer, it is better to admit it than to provide irrelevant information.",
+      "Understand the lifecycle of your application components; loading heavy models on every request is a critical performance anti-pattern.",
+      "Practice the STAR method (Situation, Task, Action, Result) to structure your project explanations clearly."
+    ],
+    "prepare_next": [
+      "Explain why loading a machine learning model on every request is inefficient and how you would refactor it to load once at startup.",
+      "How would you implement a retry mechanism or a circuit breaker pattern for the Agmarknet API to handle timeouts?",
+      "What are the trade-offs between using Redis for caching versus a database lookup in your specific use case?",
+      "How would you write a unit test for your price fetching logic, and why is testing important for production-grade code?",
+      "Can you walk me through the end-to-end flow of a request in your FastAPI app, specifically highlighting where the latency occurs?"
+    ]
+  },
+  "api_errors": [
+    {
+      "path": "/api/report",
+      "status": 502,
+      "body": "{\"detail\":\"Gemini gemini-flash-latest 503: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please tr",
+      "ms": 2203
+    },
+    {
+      "path": "/api/report",
+      "status": 502,
+      "body": "{\"detail\":\"Gemini gemini-flash-latest 503: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please tr",
+      "ms": 89935
+    }
+  ]
+}

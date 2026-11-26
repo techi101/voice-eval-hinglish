@@ -1,0 +1,145 @@
+{
+  "persona": "P11",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:36:37+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "<clears throat> Hi there. Welcome. To start off, could you briefly walk me through your journey in B.Tech and what specifically drew you to building that voice bot for farmers during your final year?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 20886,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 500
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 3408
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 429,
+          "ms": 208
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 493
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 19458
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> Interesting project. Looking at your code in the ASR file, you are loading the model on every single request. Why did you choose that approach, and have you considered the impact this has on your response latency?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2707,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 163
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1594
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "सर मैं हिंदी में बताता हूँ। किसान वॉइस नोट भेजता है, हम उसे व्हिस्पर से टेक्स्ट में बदलते हैं, फिर फसल और ज़िले का नाम निकालकर रेडिस कैश देखते हैं।",
+      "seconds": 25,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "Okay, but look at the ASR file again—reloading that model for every request seems quite expensive. If you moved that model load to the startup phase, how exactly would that change the flow in your main file?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 51547,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 498
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 50047
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "<clears throat> Hi there. Welcome. To start off, could you briefly walk me through your journey in B.Tech and what specifically drew you to building that voice bot for farmers during your final year?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> Interesting project. Looking at your code in the ASR file, you are loading the model on every single request. Why did you choose that approach, and have you considered the impact this has on your response latency?",
+      "answer": "सर मैं हिंदी में बताता हूँ। किसान वॉइस नोट भेजता है, हम उसे व्हिस्पर से टेक्स्ट में बदलते हैं, फिर फसल और ज़िले का नाम निकालकर रेडिस कैश देखते हैं।",
+      "seconds": 25,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": [
+    {
+      "path": "/api/turn",
+      "status": 502,
+      "body": "{\"detail\":\"panel error: Gemini gemini-flash-latest 429: {\\n  \\\"error\\\": {\\n    \\\"code\\\": 429,\\n    \\\"message\\\": \\\"You exceeded your current quota, please check your plan and billing details. For more ",
+      "ms": 5044
+    }
+  ]
+}

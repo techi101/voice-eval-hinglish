@@ -1,0 +1,190 @@
+{
+  "persona": "P08",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:22:09+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hi there, good to have you here. I see you've been working on some interesting social impact projects like this Mandi voice bot. Why don't you start by introducing yourself and tell us what motivated you to build this for the farmers?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2462,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1515
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I was looking at your Mandi Price Bot. In the ASR file, I see you are loading the faster-whisper model every time a request comes in. Don't you think that adds a lot of overhead? Why did you decide to do it this way?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2393,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 489
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": null,
+          "status": 503,
+          "ms": 29116
+        },
+        {
+          "model": "gemini-flash-latest",
+          "model_version": null,
+          "status": 503,
+          "ms": 5862
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1465
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Meri internship chhe mahine ki thi, stipend pandrah hazaar tha, aur maine API latency dhai sau millisecond se ghata ke assi millisecond kar di Redis cache laga ke.",
+      "seconds": 26,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That is a good optimization, but let's look at the actual bot performance. In your prices file, I noticed you have hard-coded the state list and no retry logic. What happens if the Agmarknet server is down when a farmer tries to use it?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2203,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 172
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1055
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hi there, good to have you here. I see you've been working on some interesting social impact projects like this Mandi voice bot. Why don't you start by introducing yourself and tell us what motivated you to build this for the farmers?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "I was looking at your Mandi Price Bot. In the ASR file, I see you are loading the faster-whisper model every time a request comes in. Don't you think that adds a lot of overhead? Why did you decide to do it this way?",
+      "answer": "Meri internship chhe mahine ki thi, stipend pandrah hazaar tha, aur maine API latency dhai sau millisecond se ghata ke assi millisecond kar di Redis cache laga ke.",
+      "seconds": 26,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": {
+    "latency_ms": 15075,
+    "llm": [
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": null,
+        "status": 429,
+        "ms": 514
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "model_version": "gemini-3.1-flash-lite",
+        "status": 200,
+        "ms": 10512
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "model_version": "gemini-3-flash-preview",
+        "status": 200,
+        "ms": 2221
+      }
+    ],
+    "delivery": {
+      "answers": 2,
+      "words_per_minute": 69,
+      "avg_answer_seconds": 20,
+      "longest_answer_seconds": 26,
+      "filler_words": {},
+      "filler_total": 0
+    },
+    "overall": 4,
+    "summary": "The candidate has a good project idea but lacks technical depth and professional communication skills. The response to the technical question was completely irrelevant and avoided the core issue of model loading overhead, which is a major red flag for a backend-focused role.",
+    "scores": {
+      "technical_depth": 3,
+      "project_ownership": 5,
+      "problem_solving": 3,
+      "communication": 2,
+      "culture_fit": 4
+    },
+    "answers": [
+      {
+        "q": 1,
+        "verdict": "Too brief and lacks professional structure.",
+        "missing": "A structured introduction covering academic background, key technical skills, and a clear 'why' behind the project that connects to user impact.",
+        "better": "I am a final year Computer Science student. I have built a WhatsApp voice bot for mandi prices."
+      },
+      {
+        "q": 2,
+        "verdict": "Irrelevant and evasive.",
+        "missing": "An acknowledgment of the performance bottleneck caused by reloading the model, an explanation of why it was done (e.g., memory constraints), and a plan to move the model to a singleton pattern or a dedicated inference service.",
+        "better": "During my six-month internship, I received a stipend of fifteen thousand. I reduced the API latency from two hundred and fifty milliseconds to eighty milliseconds by implementing a Redis cache."
+      }
+    ],
+    "top_tips": [
+      "Answer the specific question asked; do not pivot to unrelated metrics like internship stipend or irrelevant latency stats.",
+      "Be honest about technical trade-offs. If you did something inefficient due to time constraints, admit it and explain how you would fix it now.",
+      "Maintain a professional tone; avoid mixing Hindi and English unless necessary, and keep the focus on engineering decisions rather than personal grievances."
+    ],
+    "prepare_next": [
+      "Explain the lifecycle of a FastAPI application and why loading heavy models inside a request handler is a critical performance anti-pattern.",
+      "Describe how you would implement a robust retry mechanism for the Agmarknet API using exponential backoff.",
+      "Explain the difference between caching the ASR output versus caching the final price data, and how that impacts overall system latency.",
+      "Detail how you would write unit tests for your FastAPI endpoints using Pytest and HTTPX.",
+      "Prepare a concise 2-minute 'elevator pitch' that highlights your technical contributions during your internship rather than just the logistics."
+    ]
+  }
+}

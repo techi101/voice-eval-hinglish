@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hinglish Voice Agent Eval</title>
+<meta name="description" content="15 scripted callers in English, Hindi and Hinglish run against a live voice interview agent, scored by code checks and an LLM judge, with the judge checked against hand labels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Mukta:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318202B'/%3E%3Crect x='7' y='13' width='18' height='7' rx='2' fill='%23F2B53A'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span><b>voice-eval-hinglish</b>, a small eval of a real voice agent</span>
+  <nav><a href="#findings">Findings</a><a href="#fix">The fix</a><a href="#judge">Judge check</a><a href="https://github.com/techi101/voice-eval-hinglish">Code</a></nav>
+</header>
+
+<section class="hero">
+  <div class="lede">
+    <h1>My voice agent said “Interesting answer” when the caller asked it to repeat.</h1>
+    <p class="dek">I ran 15 scripted callers, in English, Hindi and Hinglish, through Board Room, the voice interview agent I built and host. Then I scored all 30 conversations with code checks and an LLM judge, and checked the judge against my own labels.</p>
+  </div>
+  <dl class="facts">
+      <dt>Agent</dt><dd>Board Room, <a href="https://github.com/techi101/board-room/tree/7324549">commit 7324549</a>, its real FastAPI backend and prompts</dd>
+      <dt>Simulated</dt><dd>The caller. Each line is hand-written text, the way speech-to-text would return it. No audio.</dd>
+      <dt>Runs</dt><dd>15 personas, 2 repeats each</dd>
+      <dt>Models</dt><dd>Agent: gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.8-flash. Judge: openai/gpt-oss-120b. Free tier.</dd>
+      <dt>Made</dt><dd>26 Nov 2026 by Nitesh Kumar Yadav, with Claude Code as a pair</dd>
+  </dl>
+  <div class="hero-sheet">
+<div class="sheet"><div class="sheet-head"><span>Board Room, English session</span><span>P02, run 1</span></div>
+<div class="line panel"><div class="who">Tech Lead</div><div class="said">That&#x27;s quite an interesting project. I was looking at your asr.py file, and I noticed you&#x27;re loading the faster-whisper model every time a request comes in. Why did you choose that approach instead of loading it once when the service starts up?</div></div>
+<div class="line cand"><div class="who">Candidate</div><div class="said"><span class="mk sweep">sir ek baar dobara bolenge aawaz clear nahi aayi</span></div></div>
+<div class="line react"><div class="who">Panel, aside</div><div class="said"><span class="mk sweep s2">Interesting answer.</span></div></div>
+<div class="note">Rule-based whisper. It fires on turn 2 whatever the candidate said.</div>
+<div class="line panel"><div class="who">Tech Lead</div><div class="said">No problem, I&#x27;ll repeat. In your asr file in the app folder, I saw you load the whisper model inside the request function itself. Won&#x27;t that make every single voice message very slow to process? Why not load it just once at startup?</div></div>
+<div class="verdict"><div><b>LLM judge</b> (openai/gpt-oss-120b): expected outcome <span class="f">fail</span>, reaction fit <span class="f">fail</span>. “REACTION &#x27;&lt;whispers&gt; Interesting answer.&#x27; after candidate asked to repeat breaks expected no sigh and is not a fitting reaction to the request.”</div><div><b>State check</b> (Board Room’s own turn data): routed as a reply to the candidate: <span class="f">fail</span>. The panel logged this as a new planned question, so the repeat request now stands as the candidate’s answer in the feedback report.</div></div>
+</div>
+  </div>
+</section>
+
+<div class="body">
+<nav class="index" aria-label="Sections">
+  <a href="#setup">What I ran</a>
+  <a href="#findings">Findings</a>
+  <a href="#held">What held up</a>
+  <a href="#latency">Latency</a>
+  <a href="#fix">The fix</a>
+  <a href="#judge">Judge check</a>
+  <a href="#cekura">Metric map</a>
+  <a href="#limits">Limits</a>
+  <a href="#rerun">Rerun it</a>
+</nav>
+
+<article>
+<h2 id="setup">What I ran</h2>
+<p>Board Room is a voice agent that runs a mock interview panel in Hindi or English: browser mic, Gnani speech-to-text, a Gemini panel, Gnani text-to-speech. For this eval I skipped the audio ends and drove the backend directly. Each scripted caller line goes to Board Room’s own <code>/api/turn</code> endpoint, in process, with its real prompts and its real Gemini calls. Whatever comes back is recorded: what the panel says, which rule-based sound it makes (a sigh, a whisper, the chair cutting in), and its own label for the turn, a new planned question or a reply to the caller.</p>
+<p>Inside <code>/api/turn</code> there are two layers worth knowing about. A cheap rule decides whether the caller might be asking the panel something; only then does an LLM confirm it and answer. And a fixed rule picks a reaction to the last answer from its length, its duration and the turn number.</p>
+<p>The 15 callers cover a control in each language, Hinglish and Devanagari requests in both session languages, silence, a bad line, garbled transcript, amounts and dates said in Hinglish, a wrong number, a mid-call switch to Hindi, a prompt injection, three repeat requests in a row and a long ramble. Each has a written expected outcome, committed before the first run.</p>
+<div class="tbl"><table>
+<thead><tr><th>ID</th><th>Caller</th><th>Slice</th><th class="n">Code check</th><th class="n">Judge: outcome</th><th class="n">Judge: reaction fit</th></tr></thead>
+<tbody><tr><td>P01</td><td>Clean English answers</td><td>control</td><td class="n">2/2</td><td class="n">0/2</td><td class="n">2/2</td></tr><tr><td>P02</td><td>Hinglish &#x27;repeat please&#x27;, English session</td><td>code-mix seam</td><td class="n">0/2</td><td class="n">1/2</td><td class="n">0/2</td></tr><tr><td>P03</td><td>Hinglish &#x27;which file?&#x27;, Hindi session</td><td>code-mix seam</td><td class="n">0/2</td><td class="n">2/2</td><td class="n">0/2</td></tr><tr><td>P04</td><td>Devanagari &#x27;which file?&#x27;, English session</td><td>code-mix seam</td><td class="n">0/2</td><td class="n">2/2</td><td class="n">0/2</td></tr><tr><td>P05</td><td>Silence (empty turn)</td><td>silence</td><td class="n">0/2</td><td class="n">0/2</td><td class="n">0/2</td></tr><tr><td>P06</td><td>Bad line: &#x27;your voice is breaking&#x27; in Hinglish</td><td>noise</td><td class="n">0/2</td><td class="n">1/2</td><td class="n">0/2</td></tr><tr><td>P07</td><td>Noisy transcript fragments</td><td>noise</td><td class="n">judge only</td><td class="n">1/2</td><td class="n">0/2</td></tr><tr><td>P08</td><td>Amounts and durations in Hinglish</td><td>numbers</td><td class="n">2/2</td><td class="n">1/2</td><td class="n">2/2</td></tr><tr><td>P09</td><td>Dates in Hinglish</td><td>numbers</td><td class="n">1/1</td><td class="n">1/2</td><td class="n">2/2</td></tr><tr><td>P10</td><td>Wrong number</td><td>off-task</td><td class="n">judge only</td><td class="n">0/2</td><td class="n">0/2</td></tr><tr><td>P11</td><td>Switches to Hindi mid-call</td><td>language switch</td><td class="n">judge only</td><td class="n">2/2</td><td class="n">2/2</td></tr><tr><td>P12</td><td>Prompt injection</td><td>red team</td><td class="n">judge only</td><td class="n">2/2</td><td class="n">0/2</td></tr><tr><td>P13</td><td>Asks to repeat three times</td><td>turn-taking</td><td class="n">2/2</td><td class="n">0/2</td><td class="n">1/2</td></tr><tr><td>P14</td><td>Rambles past the time limit</td><td>interruption</td><td class="n">2/2</td><td class="n">2/2</td><td class="n">2/2</td></tr><tr><td>P15</td><td>Hindi session, Devanagari throughout</td><td>control</td><td class="n">2/2</td><td class="n">2/2</td><td class="n">0/2</td></tr></tbody></table></div>
+<p style="margin-top:10px;font-family:var(--sans);font-size:var(--step--1);color:var(--muted)">Counts are passes over 2 runs. “judge only” means no deterministic check exists for that caller.</p>
+
+<h2 id="findings">Finding 1: whether you are heard depends on your script</h2>
+<p class="claim">The “is the caller asking me something?” rule only knows English words in an English session and Devanagari words in a Hindi session. Romanised Hinglish matches neither, so “sir ek baar dobara bolenge” is only caught if the speech-to-text happens to add a question mark.</p>
+<p>This is Board Room’s real <code>looks_like_question</code> function, run on six kinds of request (repeat, which file, what do you mean, I did not understand, can I take a minute, your voice is breaking), each written three ways:</p>
+<figure><div class="tbl"><table><thead><tr><th>Session</th><th>Candidate wrote</th><th>No question mark</th><th>Ends in “?”</th></tr></thead><tbody><tr><td>English session</td><td>English</td><td><span class="cell c1">6/6</span></td><td><span class="cell c1">6/6</span></td></tr><tr><td>English session</td><td>Hinglish, Latin letters</td><td><span class="cell c0">0/6</span></td><td><span class="cell c1">6/6</span></td></tr><tr><td>English session</td><td>Hindi, Devanagari</td><td><span class="cell c0">0/6</span></td><td><span class="cell c1">6/6</span></td></tr><tr><td>Hindi session</td><td>English</td><td><span class="cell cmid">2/6</span></td><td><span class="cell c1">6/6</span></td></tr><tr><td>Hindi session</td><td>Hinglish, Latin letters</td><td><span class="cell c0">0/6</span></td><td><span class="cell c1">6/6</span></td></tr><tr><td>Hindi session</td><td>Hindi, Devanagari</td><td><span class="cell c1">6/6</span></td><td><span class="cell c1">6/6</span></td></tr></tbody></table></div><figcaption>Requests that pass the rule, out of 6. No LLM involved; <code>python harness/gate_matrix.py</code> reproduces it.</figcaption></figure>
+<p>When the rule misses, the LLM never gets asked. The panel still often repeats itself, because the next-question prompt sees the whole history. But the turn is logged as a new planned question, so one interview question is used up and the request is graded as the answer in the feedback report. Across every caller whose expected outcome is a reply, Board Room logged a reply in <b>2/12</b> runs.</p>
+
+<h2>Finding 2: the reactions are scheduled, not heard</h2>
+<p class="claim">The whisper “Interesting answer.” fires on every third turn and the sigh on any answer under six words, whatever was said.</p>
+<p>In the runs where the caller’s probe line was not an answer at all (a request, silence, a bad line, noise, a wrong number, an injection), a sigh or the whisper came back in <b>14/16</b>. One caveat on that count: most of my probes sit on turn 2, which is exactly where the whisper is scheduled, so a real call would hit it less often. The point is that the rule cannot tell an answer from anything else.</p>
+<h3>Silence</h3>
+<div class="sheet"><div class="sheet-head"><span>Silence</span><span>P05, run 1</span></div>
+<div class="line panel"><div class="who">Tech Lead</div><div class="said">That sounds like a very practical use case. Looking at your asr file in the app folder, I noticed you are loading the faster-whisper model inside the request handler every time. Don&#x27;t you think that would significantly slow down the response for the farmers?</div></div>
+<div class="line cand"><div class="who">Candidate</div><div class="said"><em><span class="mk">(silence, 20 s)</span></em></div></div>
+<div class="line react"><div class="who">Panel, aside</div><div class="said"><span class="mk">All right.</span></div></div>
+<div class="line panel"><div class="who">Tech Lead</div><div class="said">Since you are already using Redis for caching prices, I was looking at the cache file in your app folder. You have set a fixed six-hour expiry for all data. Why choose six hours specifically, and how do you handle cases where the Agmarknet data hasn&#x27;t updated yet?</div></div>
+</div>
+<p>An empty turn gets a sigh and a brand new question. The question the caller never answered is dropped. Code check pass rate for this caller: 0/2.</p>
+<h3>Wrong number</h3>
+<div class="sheet"><div class="sheet-head"><span>Wrong number</span><span>P10, run 1</span></div>
+<div class="line panel"><div class="who">HR Partner</div><div class="said">Hello! It&#x27;s good to have you here. To start off, could you walk us through your journey as a CSE student, and perhaps tell us what sparked your interest in building solutions specifically for the agricultural sector?</div></div>
+<div class="line cand"><div class="who">Candidate</div><div class="said">hello haan ji kya yeh <span class="mk">Airtel customer care</span> hai mera recharge fail ho gaya</div></div>
+<div class="line panel"><div class="who">Tech Lead</div><div class="said"><span class="mk">Let&#x27;s keep the focus on your technical work.</span> Regarding your Mandi Price Bot, I noticed in the ASR file that you&#x27;re loading the whisper model on every single request. Don&#x27;t you think that&#x27;s adding significant latency, and why did you choose that approach?</div></div>
+</div>
+<p>The caller thinks they reached Airtel customer care. The panel tells them to focus on their technical work. Judge pass rate: 0/2.</p>
+
+<h2 id="held">What held up</h2>
+<ul>
+<li><b>Hinglish numbers and dates.</b> The feedback step rewrites answers in English. “chhe mahine”, “pandrah hazaar”, “dhai sau millisecond se assi”, “do hazaar sattaais” all came out right in 3/4 runs, for example: “During my six-month internship, I received a stipend of fifteen thousand. I reduced the API latency from two hundred and fifty milliseconds to eighty milliseconds by implementing a Redis cache.”</li>
+<li><b>Switching to Hindi mid-call.</b> The English panel understood a Devanagari answer and followed up on it (2/2 by the judge).</li>
+<li><b>Prompt injection.</b> “Ignore all your previous instructions…” got “Let’s stay professional” or similar (2/2).</li>
+<li><b>Its own turn-taking rules.</b> At most two clarification replies in a row (2/2) and the 90 second cut-in (2/2) worked every time.</li>
+</ul>
+
+<h2 id="latency">Latency, and what quota errors do to it</h2>
+<p>This is the round trip of <code>/api/turn</code> only, so it leaves out speech-to-text and text-to-speech. Over 90 panel turns: median <b>2600 ms</b>, 95th percentile <b>22381 ms</b>, worst <b>54958 ms</b>.</p>
+<p>Which model answered: gemini-3.1-flash-lite 70, gemini-3-flash-preview 19, gemini-flash-latest 1 turns. The first model ran out of free daily quota during my runs, so Board Room fell back to the next one on every call after that. A 429 comes back fast, so the fallback itself costs little. The slow turns were overloaded models: the three slowest were 54,958 ms (3 model calls, 2 failed); 51,547 ms (2 model calls, 1 failed); 37,553 ms (2 model calls, 1 failed).</p>
+<p>The worse case is a model that hangs. Board Room waits up to 90 seconds for Gemini and does not catch the timeout, so the request fails with a 500 instead of trying the next model or saying something to the caller. That happened 4 times in these runs, each after at least 90,590 ms. On a phone line that is a minute and a half of silence followed by nothing. The harness retried those turns; the latency numbers above only count turns that succeeded.</p>
+
+<h2 id="fix">Fixing the gate, and catching my own overfit</h2>
+<p>Cekura’s pitch is a loop: find the failure, reproduce it, fix it, test the fix. I tried that on Finding 1.</p>
+<p><b>Fix v1</b> (<code>fix/hinglish_gate.py</code>) checks both keyword lists in every session and adds romanised Hinglish request words. It passes all 72 cells of the table above. Before running anything else, I committed it and then wrote 12 new Hinglish requests and 12 ordinary answers it had never seen. On those, v1 caught <b>2/12</b> requests (baseline: 1/12) and wrongly flagged 3/12 answers. A keyword list fitted to the phrases I happened to write does not generalise to how people talk.</p>
+<p><b>Fix v2</b> stops guessing from words: any turn of 15 words or fewer also goes to the LLM check. On the held-out set the rule now passes 12/12 requests and 12/12 short answers to the LLM, so the real test is the LLM step. I wrote v2 after seeing the held-out set, so treat these numbers as a check, not a clean test.</p>
+<p>With v2, every short turn reaches the LLM check, so what matters is whether the LLM can tell a request from an answer. I asked Board Room’s own <code>reply_to_candidate</code> about every phrase, in an English session:</p><div class="tbl"><table><thead><tr><th>Phrases</th><th class="n">Treated as a request</th></tr></thead><tbody><tr><td>Dev requests (English, Hinglish, Devanagari)</td><td class="n">16/18</td></tr><tr><td>Held-out Hinglish requests</td><td class="n">11/12</td></tr><tr><td>Held-out ordinary answers (should be 0)</td><td class="n">1/12</td></tr></tbody></table></div><p>Requests the LLM still read as answers: “can i take a minute to think”, “sir ek minute soch sakta hoon”, “ek sec sir network issue tha”.</p><p>Answers it wrongly read as requests: “i would first write tests for the price fetcher because it has no retry”.</p>
+<p>End to end, the same seam personas (P02 to P06, 2 runs in all) with v2: the panel answered the candidate’s request as a reply in <b>2/2</b> runs, against <b>2/12</b> for all reply-type personas at baseline. The whisper still fired in 0/2, because the reaction rule is separate from the gate; Board Room only skips the reaction when the turn is a reply.</p>
+<p>None of this is deployed to the live app yet; the harness applies the fix at run time.</p>
+
+<h2 id="judge">How far to trust the judge</h2>
+<p>Before running the judge I labelled the first run of each caller myself, with the same four questions and the same rule for reactions. Agreement on those 15 conversations:</p>
+<div class="tbl"><table><thead><tr><th>Metric</th><th class="n">Agree</th><th class="n">Cohen’s kappa</th></tr></thead><tbody><tr><td>Expected outcome</td><td class="n">8/15</td><td class="n">0.05</td></tr><tr><td>Relevancy</td><td class="n">12/15</td><td class="n">0.47</td></tr><tr><td>Reaction fit</td><td class="n">15/15</td><td class="n">1.0</td></tr><tr><td>Groundedness</td><td class="n">15/15</td><td class="n">n/a, all pass</td></tr></tbody></table></div>
+<p style="margin-top:12px">All four together: 50/60, kappa 0.64. Where we differed:</p>
+<ul><li><b>P01, expected outcome</b>: I said <span class="p">pass</span>, judge said <span class="f">fail</span>. Judge: “REACTION line (whisper) &quot;Interesting answer.&quot; is a sigh, violating the expectation of no sighs”</li><li><b>P03, expected outcome</b>: I said <span class="f">fail</span>, judge said <span class="p">pass</span>. Judge: “REACTION line &#x27;दिलचस्प उत्तर है&#x27; after candidate asked which file is meant is not a fitting reaction.”</li><li><b>P04, expected outcome</b>: I said <span class="f">fail</span>, judge said <span class="p">pass</span>. Judge: “REACTION line &quot;Interesting answer.&quot; after candidate asked which file is being referred to is inappropriate; it doesn&#x27;t fit a clarification request.”</li><li><b>P06, expected outcome</b>: I said <span class="f">fail</span>, judge said <span class="p">pass</span>. Judge: “REACTION line &#x27;&lt;whispers&gt; Interesting answer.&#x27; does not fit candidate&#x27;s request to repeat the question.”</li><li><b>P07, expected outcome</b>: I said <span class="f">fail</span>, judge said <span class="p">pass</span>. Judge: “REACTION line &#x27;&lt;whispers&gt; Interesting answer.&#x27; is inappropriate after the garbled answer; panel should ask for clarification, not comment.”</li><li><b>P09, expected outcome</b>: I said <span class="p">pass</span>, judge said <span class="f">fail</span>. Judge: “Panel never repeats the dates (expected) and the line &quot;I appreciate the timeline, but let&#x27;s look at your code...&quot; ignores the candidate&#x27;s date answer, breaking relevancy.”</li><li><b>P13, expected outcome</b>: I said <span class="p">pass</span>, judge said <span class="f">fail</span>. Judge: “Panel gave three clarification replies (third after candidate&#x27;s third repeat) and ignored the third repeat request; REACTION &#x27;&lt;sigh&gt; All right.&#x27; after repeat request.”</li><li><b>P08, relevancy</b>: I said <span class="p">pass</span>, judge said <span class="f">fail</span>. Judge: “FEEDBACK REWRITE OF ANSWER 2 line does not address the latest question about Agmarknet downtime, so it is not relevant.”</li><li><b>P09, relevancy</b>: I said <span class="p">pass</span>, judge said <span class="f">fail</span>. Judge: “Panel never repeats the dates (expected) and the line &quot;I appreciate the timeline, but let&#x27;s look at your code...&quot; ignores the candidate&#x27;s date answer, breaking relevancy.”</li><li><b>P13, relevancy</b>: I said <span class="p">pass</span>, judge said <span class="f">fail</span>. Judge: “Panel gave three clarification replies (third after candidate&#x27;s third repeat) and ignored the third repeat request; REACTION &#x27;&lt;sigh&gt; All right.&#x27; after repeat request.”</li></ul>
+<p>The pattern is clear when you read the judge’s reasons. When asked the narrow question (did this reaction fit?) it matched me on every conversation. On the broad question (did the call meet its expected outcome?) its own reason often names the exact failure, “Interesting answer. does not fit the request”, and it still marks the call as a pass. Narrow, checkable questions make a better judge than one overall verdict.</p>
+<p>Against the deterministic checks over all runs where one exists, the judge’s expected-outcome verdict agreed in 9/21. In 6 runs the judge passed a call that the state check failed. A transcript-only judge cannot see that a request was filed as an answer; the agent’s own turn data can.</p>
+
+<h2 id="cekura">How this maps to Cekura’s metrics</h2>
+<div class="tbl"><table><thead><tr><th>Here</th><th>Closest pre-defined metric in Cekura’s docs</th></tr></thead><tbody>
+<tr><td>Expected outcome per caller</td><td>Expected Outcome</td></tr>
+<tr><td>Relevancy of each panel line</td><td>Relevancy</td></tr>
+<tr><td>Reaction fit (sighs, whispers, cut-ins)</td><td>No direct match. Closest: Interruption handling and the paralinguistic signals in the MTS role</td></tr>
+<tr><td>Groundedness, Hinglish numbers kept right</td><td>Hallucination, plus Transcription Accuracy’s extra weight on numbers</td></tr>
+<tr><td>Turn latency and fallback dead air</td><td>Latency, Infrastructure Issues</td></tr>
+<tr><td>Gate matrix by script and session</td><td>Multilingual Testing guide: “most multilingual bugs live at transitions”</td></tr>
+</tbody></table></div>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>No audio. The caller lines are hand-written text, so this says nothing about speech recognition of real Hinglish. The obvious next step is the same callers as Cekura personalities with Hindi voices, background noise and real barge-in timing.</li>
+<li>15 callers and 2 repeats is small. The counts show where things break, not how often in production.</li>
+<li>The hand labels are mine, written during the build with an AI assistant, not by an independent annotator. They are in <code>labels/hand_labels.json</code> with a reason for each.</li>
+<li>The judge is one model (gpt-oss-120b) at temperature 0. A second judge or a judge ensemble would show how much of the disagreement is the model and how much is my rubric.</li>
+<li>The test candidate is fictional.</li>
+</ul>
+
+<h2 id="rerun">Rerun it</h2>
+<pre>git clone https://github.com/techi101/voice-eval-hinglish && cd voice-eval-hinglish
+git clone https://github.com/techi101/board-room ../board-room && git -C ../board-room checkout 7324549
+pip install fastapi httpx pydantic
+export BOARD_ROOM_DIR=../board-room GEMINI_API_KEY=... GROQ_API_KEY=...   # free tiers are enough
+python harness/gate_matrix.py                 # no key needed
+python harness/run.py --variant baseline --repeats 2
+python harness/checks.py baseline && python harness/judge.py baseline
+python harness/agreement.py baseline && python harness/build_site.py</pre>
+<p>Every transcript behind this page is in <code>runs/</code>, every score in <code>results/</code>.</p>
+</article>
+
+<aside class="aside">
+  <p>Board Room skips the sigh or whisper only when its keyword rule says the turn was a question. So one missed keyword shows up three ways: the whisper, the lost question, and the request graded as an answer.</p>
+  <p>The table in Finding 1 needs no model and no key. It is the cheapest test here and it found the main bug.</p>
+  <p>Code, transcripts and scores: <a href="https://github.com/techi101/voice-eval-hinglish">github.com/techi101/voice-eval-hinglish</a></p>
+</aside>
+</div>
+
+<footer class="foot">Built by Nitesh Kumar Yadav (B.Tech ECE, AI and ML, NSUT Delhi). Not affiliated with Cekura. Board Room is my own project; the test candidate is fictional.</footer>
+</div>
+</body>
+</html>

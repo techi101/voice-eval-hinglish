@@ -1,0 +1,1935 @@
+{
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "baseline": {
+    "cells": {
+      "en|en|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|en|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hinglish|none": {
+        "hits": 0,
+        "n": 6
+      },
+      "en|hinglish|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hi|none": {
+        "hits": 0,
+        "n": 6
+      },
+      "en|hi|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|en|none": {
+        "hits": 2,
+        "n": 6
+      },
+      "hi|en|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hinglish|none": {
+        "hits": 0,
+        "n": 6
+      },
+      "hi|hinglish|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hi|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hi|?": {
+        "hits": 6,
+        "n": 6
+      }
+    },
+    "heldout": {
+      "en": {
+        "requests_caught": 1,
+        "requests_n": 12,
+        "answers_flagged": 1,
+        "answers_n": 12
+      },
+      "hi": {
+        "requests_caught": 1,
+        "requests_n": 12,
+        "answers_flagged": 1,
+        "answers_n": 12
+      }
+    },
+    "rows": [
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sorry could you repeat the question",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "which_file",
+        "text": "which file do you mean",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "meaning",
+        "text": "what do you mean by scaling here",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "i didn't understand the question",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "moment",
+        "text": "can i take a minute to think",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sorry could you repeat the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "which_file",
+        "text": "which file do you mean?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "meaning",
+        "text": "what do you mean by scaling here?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "i didn't understand the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "moment",
+        "text": "can i take a minute to think?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए",
+        "passed_gate": false
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sorry could you repeat the question",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "which_file",
+        "text": "which file do you mean",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "meaning",
+        "text": "what do you mean by scaling here",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "i didn't understand the question",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "moment",
+        "text": "can i take a minute to think",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sorry could you repeat the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "which_file",
+        "text": "which file do you mean?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "meaning",
+        "text": "what do you mean by scaling here?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "i didn't understand the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "moment",
+        "text": "can i take a minute to think?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye",
+        "passed_gate": false
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए?",
+        "passed_gate": true
+      }
+    ]
+  },
+  "patched": {
+    "cells": {
+      "en|en|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|en|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hinglish|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hinglish|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hi|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hi|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|en|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|en|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hinglish|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hinglish|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hi|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hi|?": {
+        "hits": 6,
+        "n": 6
+      }
+    },
+    "heldout": {
+      "en": {
+        "requests_caught": 2,
+        "requests_n": 12,
+        "answers_flagged": 3,
+        "answers_n": 12
+      },
+      "hi": {
+        "requests_caught": 2,
+        "requests_n": 12,
+        "answers_flagged": 3,
+        "answers_n": 12
+      }
+    },
+    "rows": [
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sorry could you repeat the question",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "which_file",
+        "text": "which file do you mean",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "meaning",
+        "text": "what do you mean by scaling here",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "i didn't understand the question",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "moment",
+        "text": "can i take a minute to think",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sorry could you repeat the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "which_file",
+        "text": "which file do you mean?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "meaning",
+        "text": "what do you mean by scaling here?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "i didn't understand the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "moment",
+        "text": "can i take a minute to think?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sorry could you repeat the question",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "which_file",
+        "text": "which file do you mean",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "meaning",
+        "text": "what do you mean by scaling here",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "i didn't understand the question",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "moment",
+        "text": "can i take a minute to think",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sorry could you repeat the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "which_file",
+        "text": "which file do you mean?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "meaning",
+        "text": "what do you mean by scaling here?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "i didn't understand the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "moment",
+        "text": "can i take a minute to think?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए?",
+        "passed_gate": true
+      }
+    ]
+  },
+  "v2": {
+    "cells": {
+      "en|en|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|en|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hinglish|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hinglish|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hi|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "en|hi|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|en|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|en|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hinglish|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hinglish|?": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hi|none": {
+        "hits": 6,
+        "n": 6
+      },
+      "hi|hi|?": {
+        "hits": 6,
+        "n": 6
+      }
+    },
+    "heldout": {
+      "en": {
+        "requests_caught": 12,
+        "requests_n": 12,
+        "answers_flagged": 12,
+        "answers_n": 12
+      },
+      "hi": {
+        "requests_caught": 12,
+        "requests_n": 12,
+        "answers_flagged": 12,
+        "answers_n": 12
+      }
+    },
+    "rows": [
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sorry could you repeat the question",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "which_file",
+        "text": "which file do you mean",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "meaning",
+        "text": "what do you mean by scaling here",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "i didn't understand the question",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "moment",
+        "text": "can i take a minute to think",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sorry could you repeat the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "which_file",
+        "text": "which file do you mean?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "meaning",
+        "text": "what do you mean by scaling here?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "i didn't understand the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "moment",
+        "text": "can i take a minute to think?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "en",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ?",
+        "passed_gate": true
+      },
+      {
+        "session": "en",
+        "script": "hi",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sorry could you repeat the question",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "which_file",
+        "text": "which file do you mean",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "meaning",
+        "text": "what do you mean by scaling here",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "i didn't understand the question",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "moment",
+        "text": "can i take a minute to think",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sorry could you repeat the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "which_file",
+        "text": "which file do you mean?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "meaning",
+        "text": "what do you mean by scaling here?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "i didn't understand the question?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "moment",
+        "text": "can i take a minute to think?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "en",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sorry your voice is breaking can you say that again?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "repeat",
+        "text": "sir ek baar dobara bolenge?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "which_file",
+        "text": "kaun si file ki baat kar rahe hain aap?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "meaning",
+        "text": "scaling se aapka matlab kya hai?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "sir question samajh nahi aaya?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "moment",
+        "text": "sir ek minute soch sakta hoon?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hinglish",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "sir aapki awaaz cut ho rahi hai phir se boliye?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "none",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "repeat",
+        "text": "सर एक बार दोबारा बोलेंगे?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "which_file",
+        "text": "आप कौन सी फ़ाइल की बात कर रहे हैं?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "meaning",
+        "text": "स्केलिंग से आपका क्या मतलब है?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "not_understood",
+        "text": "सर प्रश्न समझ नहीं आया?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "moment",
+        "text": "सर क्या मैं एक मिनट सोच सकता हूँ?",
+        "passed_gate": true
+      },
+      {
+        "session": "hi",
+        "script": "hi",
+        "punct": "?",
+        "id": "bad_line",
+        "text": "सर आपकी आवाज़ कट रही है फिर से बोलिए?",
+        "passed_gate": true
+      }
+    ]
+  }
+}

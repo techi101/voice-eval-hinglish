@@ -1,0 +1,7 @@
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+runs/baseline/P06_r2.json 23.8s
+runs/baseline/P07_r2.json 83.3s
+runs/baseline/P08_r2.json 184.0s
+runs/baseline/P14_r2.json 26.6s
+runs/baseline/P15_r2.json 32.4s

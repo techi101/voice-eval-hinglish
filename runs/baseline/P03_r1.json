@@ -1,0 +1,113 @@
+{
+  "persona": "P03",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:20:10+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "नमस्ते, स्वागत है आपका। अपने बारे में कुछ बताइए, खासकर आपके 'Mandi Price Bot' प्रोजेक्ट के बारे में—ये ख्याल आपको कैसे आया और किसानों के साथ आपका अनुभव कैसा रहा?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 1779,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": "gemini-3-flash-preview",
+          "status": 200,
+          "ms": 1418
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "नमस्ते सर, मैं कंप्यूटर साइंस फाइनल ईयर में हूँ और मैंने किसानों के लिए एक व्हाट्सएप वॉइस बॉट बनाया है।",
+      "seconds": 15,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> प्रोजेक्ट तो अच्छा है, लेकिन मुझे आपके 'asr.py' फाइल के कोड में एक चीज़ दिखी। आप हर रिक्वेस्ट पर 'faster-whisper' मॉडल को लोड कर रहे हैं। क्या आपने कभी सोचा है कि यह डिज़ाइन चॉइस सिस्टम की परफॉरमेंस और रिस्पॉन्स टाइम पर क्या असर डालती है?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2534,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 214
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 2003
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "sir aap kaun si file ki baat kar rahe hain",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> दिलचस्प उत्तर है।",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> मैं 'asr.py' फाइल की बात कर रहा हूँ। अगर आप हर रिक्वेस्ट पर मॉडल लोड करेंगे, तो क्या आपको नहीं लगता कि यह मेमोरी और रिस्पॉन्स टाइम के लिए काफी भारी पड़ेगा? इसे ऑप्टिमाइज़ करने के लिए आप क्या कर सकते थे?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 3048,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 473
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1655
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "नमस्ते, स्वागत है आपका। अपने बारे में कुछ बताइए, खासकर आपके 'Mandi Price Bot' प्रोजेक्ट के बारे में—ये ख्याल आपको कैसे आया और किसानों के साथ आपका अनुभव कैसा रहा?",
+      "answer": "नमस्ते सर, मैं कंप्यूटर साइंस फाइनल ईयर में हूँ और मैंने किसानों के लिए एक व्हाट्सएप वॉइस बॉट बनाया है।",
+      "seconds": 15,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> प्रोजेक्ट तो अच्छा है, लेकिन मुझे आपके 'asr.py' फाइल के कोड में एक चीज़ दिखी। आप हर रिक्वेस्ट पर 'faster-whisper' मॉडल को लोड कर रहे हैं। क्या आपने कभी सोचा है कि यह डिज़ाइन चॉइस सिस्टम की परफॉरमेंस और रिस्पॉन्स टाइम पर क्या असर डालती है?",
+      "answer": "sir aap kaun si file ki baat kar rahe hain",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

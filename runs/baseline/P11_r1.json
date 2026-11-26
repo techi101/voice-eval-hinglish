@@ -1,0 +1,119 @@
+{
+  "persona": "P11",
+  "repeat": 1,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:24:08+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "Hello, welcome. Please tell us a bit about yourself and what motivated you to focus on building solutions for the agricultural sector during your engineering studies.",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 4424,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 137
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 3357
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That project sounds quite useful. I was looking at your ASR file, and I noticed you're loading the faster-whisper model on every single request. Why did you choose that approach, and how does it affect the latency you mentioned?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2760,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 194
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1620
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "सर मैं हिंदी में बताता हूँ। किसान वॉइस नोट भेजता है, हम उसे व्हिस्पर से टेक्स्ट में बदलते हैं, फिर फसल और ज़िले का नाम निकालकर रेडिस कैश देखते हैं।",
+      "seconds": 25,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "I understand the flow, but loading the model inside the transcription file for every single request seems quite resource-heavy for a voice bot. Could you explain why you didn't load the model once at startup, and how much that impacts your overall response time?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 7084,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 421
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 5731
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "Hello, welcome. Please tell us a bit about yourself and what motivated you to focus on building solutions for the agricultural sector during your engineering studies.",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That project sounds quite useful. I was looking at your ASR file, and I noticed you're loading the faster-whisper model on every single request. Why did you choose that approach, and how does it affect the latency you mentioned?",
+      "answer": "सर मैं हिंदी में बताता हूँ। किसान वॉइस नोट भेजता है, हम उसे व्हिस्पर से टेक्स्ट में बदलते हैं, फिर फसल और ज़िले का नाम निकालकर रेडिस कैश देखते हैं।",
+      "seconds": 25,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null
+}

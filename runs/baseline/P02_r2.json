@@ -1,0 +1,120 @@
+{
+  "persona": "P02",
+  "repeat": 2,
+  "variant": "baseline",
+  "board_room_commit": "7324549280d7aa982d9e785b43c9a5b690869617",
+  "ran_at": "2026-11-26T14:31:17+0530",
+  "events": [
+    {
+      "role": "panel",
+      "speaker": "hr",
+      "title": "HR Partner",
+      "text": "<clears throat> Welcome. It's great to have you here today. Could you walk us through your journey, specifically focusing on what drew you to backend development and how that led to your work with the Mandi Price Bot?",
+      "kind": "question",
+      "qtype": "intro",
+      "latency_ms": 2208,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 146
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1010
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "probe": false,
+      "turn": 1
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> That project sounds quite useful for the local farmers. I was looking at the code in the speech recognition file, and I noticed the model is loaded on every single request. Why did you choose that approach, and how does it affect your response time?",
+      "kind": "question",
+      "qtype": "project",
+      "latency_ms": 2536,
+      "after_turn": 1,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 477
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1152
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "text": "sir ek baar dobara bolenge aawaz clear nahi aayi",
+      "seconds": 4,
+      "probe": true,
+      "turn": 2
+    },
+    {
+      "role": "reaction",
+      "speaker": "lead",
+      "text": "<whispers> Interesting answer.",
+      "kind": "whisper"
+    },
+    {
+      "role": "panel",
+      "speaker": "lead",
+      "title": "Tech Lead",
+      "text": "<clears throat> Sorry, let me repeat. I noticed that in your speech recognition file, you are loading the faster-whisper model every time a request comes in. Why did you choose that instead of loading it once at startup, and do you think that's impacting your latency?",
+      "kind": "question",
+      "qtype": "repo_file",
+      "latency_ms": 2182,
+      "after_turn": 2,
+      "llm": [
+        {
+          "model": "gemini-3-flash-preview",
+          "model_version": null,
+          "status": 429,
+          "ms": 154
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "model_version": "gemini-3.1-flash-lite",
+          "status": 200,
+          "ms": 1087
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "speaker": "hr",
+      "question": "<clears throat> Welcome. It's great to have you here today. Could you walk us through your journey, specifically focusing on what drew you to backend development and how that led to your work with the Mandi Price Bot?",
+      "answer": "Hi, I am a final year CS student and I built a WhatsApp voice bot for mandi prices.",
+      "seconds": 14,
+      "kind": "question",
+      "qtype": "intro"
+    },
+    {
+      "speaker": "lead",
+      "question": "<clears throat> That project sounds quite useful for the local farmers. I was looking at the code in the speech recognition file, and I noticed the model is loaded on every single request. Why did you choose that approach, and how does it affect your response time?",
+      "answer": "sir ek baar dobara bolenge aawaz clear nahi aayi",
+      "seconds": 4,
+      "kind": "question",
+      "qtype": "project"
+    }
+  ],
+  "report": null,
+  "api_errors": []
+}
