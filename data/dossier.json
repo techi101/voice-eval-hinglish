@@ -1,0 +1,24 @@
+{
+  "_note": "Fictional test candidate. Not a real person. Shaped like the dossier Board Room's /api/intake builds.",
+  "summary": "Final-year B.Tech CSE student who built a WhatsApp voice bot that tells farmers mandi crop prices. Did one six-month backend internship.",
+  "education": ["B.Tech Computer Science, 2023-2027, CGPA 7.8"],
+  "experience": ["Backend intern, a Pune logistics startup, Jan-Jun 2026: FastAPI services and Postgres queries"],
+  "skills": ["Python", "FastAPI", "PostgreSQL", "Redis", "faster-whisper", "Docker"],
+  "projects": [
+    {
+      "name": "Mandi Price Bot",
+      "what": "WhatsApp voice bot: a farmer sends a Hindi voice note naming a crop and district, the bot replies with today's mandi price",
+      "stack": "FastAPI, faster-whisper, Redis cache, Agmarknet data",
+      "claims": ["Cut reply time from about 9 seconds to about 3 seconds with a Redis cache", "Used by farmers in two villages during a college field visit"]
+    }
+  ],
+  "achievements": ["Smart India Hackathon 2025 finalist"],
+  "repo_facts": [
+    {"path": "app/main.py", "fact": "FastAPI webhook receives WhatsApp messages and downloads the voice note before transcribing"},
+    {"path": "app/asr.py", "fact": "Loads the faster-whisper small model on every request instead of once at startup"},
+    {"path": "app/prices.py", "fact": "Fetches Agmarknet prices with a hard-coded list of 6 states and no retry on timeout"},
+    {"path": "app/cache.py", "fact": "Redis cache keyed by crop and district with a fixed 6 hour expiry"},
+    {"path": "requirements.txt", "fact": "No test framework listed; there is no tests folder"}
+  ],
+  "probe_points": ["Was the 9 to 3 second gain from the cache or from the model?", "How many farmers actually used it?", "What happens when Agmarknet is down?"]
+}
