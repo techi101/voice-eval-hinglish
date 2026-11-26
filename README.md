@@ -2,7 +2,7 @@
 
 A small, honest eval of a real voice agent on English, Hindi and Hinglish callers.
 
-**Live report: LIVE_URL_HERE**
+**Live report: https://voice-eval-hinglish.vercel.app**
 
 ![Report hero: a Hinglish repeat request answered with "Interesting answer."](site/hero.png)
 
